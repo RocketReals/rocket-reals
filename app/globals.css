@@ -1,26 +1,244 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* ── Brand colors → Tailwind utilities ─────────────────────────────────────
+     Cho phép dùng: bg-brand-primary, text-white-pure, border-blue-lightest...
+     Quy tắc: tên utility = phần sau "--color-" hoặc tên token trực tiếp
+  ─────────────────────────────────────────────────────────────────────────── */
+  --color-black-dark:        #0d0d0f;
+  --color-black-light:       #1c1c21;
+  --color-black-base:        #000000;
+
+  --color-ink-darkest:       #050505;
+  --color-ink-darker:        #0d0d0d;
+  --color-ink-dark:          #1a1a1a;
+  --color-ink-base:          #242424;
+  --color-ink-light:         #333333;
+  --color-ink-lighter:       #4d4d4d;
+  --color-ink-lightest:      #595959;
+
+  --color-sky-darkest:       #666666;
+  --color-sky-darker:        #808080;
+  --color-sky-dark:          #999999;
+  --color-sky-base:          #b2b2b2;
+  --color-sky-light:         #cccccc;
+  --color-sky-lighter:       #e5e5e5;
+  --color-sky-lightest:      #f2f2f2;
+
+  --color-white-pure:        #ffffff;
+  --color-white-off:         #fef9f0;
+  --color-white-off-light:   #fbf8f3;
+
+  --color-blue-darkest:      #161669;
+  --color-blue-darker:       #1f1f93;
+  --color-blue-dark:         #2828bd;
+  --color-blue-base:         #4242d7;
+  --color-blue-light:        #6b6be0;
+  --color-blue-lighter:      #9696e9;
+  --color-blue-lightest:     #c0c0f2;
+
+  --color-purple-base:       #8900ff;
+
+  /* GREEN (Brand — active) */
+  --color-green-darkest:     #06692b;
+  --color-green-darker:      #098f3b;
+  --color-green-dark:        #0cbf4e;
+  --color-green-base:        #83f7ae;
+  --color-green-light:       #b2facd;
+  --color-green-lighter:     #d8fce5;
+  --color-green-lightest:    #ebfdf2;
+
+  /* Semantic aliases */
+  --color-bg-dark:           #0d0d0f;
+  --color-bg-card:           #1a1a1a;
+  --color-bg-card-outer:     #242424;
+  --color-bg-light:          #fef9f0;
+  --color-text-primary:      #ffffff;
+  --color-text-body:         #cccccc;
+  --color-text-muted:        #999999;
+  --color-text-dark:         #0d0d0f;
+  --color-brand-primary:     #83f7ae;
+  --color-brand-accent:      #b2facd;
+  --color-brand-light:       #d8fce5;
+  --color-brand-lighter:     #ebfdf2;
+  --color-brand-dark:        #0cbf4e;
+  --color-border:            #333333;
+  --color-border-light:      #e5e5e5;
+  --color-overlay:           rgba(0, 0, 0, 0.8);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================================
+   COLOR TOKENS — Trích xuất từ streettalk.webflow.shared CSS
+   Nguồn: downloaded/www.streettalk.com/css/streettalk.webflow.shared.7451618a7.min.css
+   ============================================================ */
+:root {
+  /* === BLACK / DARK BACKGROUNDS === */
+  --black--dark:        #0D0D0E;   /* Section tối chính (Header, Hero, Footer...) */
+  --black--light:       #1a1a1a;   /* Dark bg variant nhẹ hơn */
+  --black--base:        #000000;   /* Pure black */
+
+  /* === INK (Grays dark side) === */
+  --ink--darkest:       #050505;
+  --ink--darker:        #0d0d0d;
+  --ink--dark:          #1a1a1a;   /* Card inner bg */
+  --ink--base:          #242424;   /* Card outer bg */
+  --ink--light:         #333333;   /* Border, divider thường */
+  --ink--lighter:       #4d4d4d;   /* Border muted */
+  --ink--lightest:      #595959;   /* Text muted on dark */
+
+  /* === SKY (Grays light side) === */
+  --sky--darkest:       #666666;
+  --sky--darker:        #808080;   /* grey */
+  --sky--dark:          #999999;   /* Placeholder, caption */
+  --sky--base:          #b2b2b2;
+  --sky--light:         #cccccc;   /* Body text on dark */
+  --sky--lighter:       #e5e5e5;   /* Border on light bg */
+  --sky--lightest:      #f2f2f2;
+
+  /* === WHITE === */
+  --white--pure:        #ffffff;
+  --white--off:         #fef9f0;   /* Light section bg (cream) */
+  --white--off-light:   #fbf8f3;   /* Lighter cream variant */
+
+  /* === BLUE (archived — không dùng làm brand nữa) === */
+  --blue--darkest:      #161669;
+  --blue--darker:       #1f1f93;
+  --blue--dark:         #2828bd;
+  --blue--base:         #4242d7;
+  --blue--light:        #6b6be0;
+  --blue--lighter:      #9696e9;
+  --blue--lightest:     #c0c0f2;
+
+  /* === GREEN (Brand — active) === */
+  --green--darkest:     #06692b;
+  --green--darker:      #098f3b;
+  --green--dark:        #0cbf4e;   /* Hover / dark variant */
+  --green--base:        #83f7ae;   /* Primary CTA button, link chính */
+  --green--light:       #b2facd;   /* Accent, highlight */
+  --green--lighter:     #d8fce5;   /* Icon, badge, metric */
+  --green--lightest:    #ebfdf2;   /* Button border, subtle */
+
+  /* === PURPLE === */
+  --purple--base:       #8900ff;
+
+  /* === SEMANTIC ALIASES (dùng trong components) === */
+  --color-bg-dark:      var(--black--dark);
+  --color-bg-card:      var(--ink--dark);
+  --color-bg-card-outer: var(--ink--base);
+  --color-bg-light:     var(--white--off);
+
+  --color-text-primary: var(--white--pure);
+  --color-text-body:    var(--sky--light);
+  --color-text-muted:   var(--sky--dark);
+  --color-text-dark:    var(--black--dark);
+
+  /* ── BRAND ALIASES ── Đổi màu toàn app: chỉ sửa 5 dòng này ── */
+  --brand--base:        #59DD96;   /* = --green--base    | CTA button bg, footer card bg */
+  --brand--dark:        #0cbf4e;   /* = --green--dark    | CTA button hover              */
+  --brand--light:       #b2facd;   /* = --green--light   | Accent, lightbox nav hover    */
+  --brand--lighter:     #d8fce5;   /* = --green--lighter | Icon, metric, filter border   */
+  --brand--lightest:    #ebfdf2;   /* = --green--lightest| Button border                 */
+
+  --color-brand-primary:  var(--brand--base);
+  --color-brand-dark:     var(--brand--dark);
+  --color-brand-accent:   var(--brand--light);
+  --color-brand-light:    var(--brand--lighter);
+  --color-brand-lighter:  var(--brand--lightest);
+
+  --color-border:       var(--ink--light);
+  --color-border-light: var(--sky--lighter);
+  --color-overlay:      rgba(0, 0, 0, 0.8);
+
+  /* === TYPOGRAPHY TOKENS === */
+  --font-primary:       univers-next-pro-condensed, sans-serif;  /* Heading condensed */
+  --font-secondary:     univers-next-pro, sans-serif;            /* Body text */
+
+  /* === SPACING TOKENS === */
+  --section-padding-2xs: 2rem;
+  --section-padding-xs:  3rem;
+  --section-padding-s:   3.5rem;
+  --section-padding-m:   5rem;
+  --section-padding-l:   7rem;
+  --section-padding-xl:  9.25rem;
+  --section-padding-2xl: 12.5rem;
+
+  --radius: 8px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg-dark);
+  color: var(--color-text-body);
+  font-family: var(--font-secondary);
 }
+
+/* ─── Blog article rich text ─────────────────────────────────────────────── */
+.blog-richtext {
+  color: var(--sky--base);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.blog-richtext h1,
+.blog-richtext h2,
+.blog-richtext h3,
+.blog-richtext h4,
+.blog-richtext h5,
+.blog-richtext h6 {
+  font-family: univers-next-pro-condensed, sans-serif;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.blog-richtext h2 { font-size: clamp(1.6rem, 3.5vw, 2.25rem); }
+.blog-richtext h3 { font-size: clamp(1.25rem, 2.5vw, 1.65rem); }
+
+.blog-richtext p {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+
+.blog-richtext p:last-child { margin-bottom: 0; }
+
+.blog-richtext a {
+  color: var(--brand--base);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.blog-richtext a:hover { opacity: 0.8; }
+
+.blog-richtext strong { color: #fff; font-weight: 700; }
+
+.blog-richtext ul,
+.blog-richtext ol {
+  margin: 0 0 1.25rem 1.5rem;
+  padding: 0;
+  color: var(--sky--base);
+}
+
+.blog-richtext li { margin-bottom: 0.4rem; }
+
+.blog-richtext blockquote {
+  border-left: 3px solid var(--brand--base);
+  margin: 2rem 0;
+  padding: 0.5rem 0 0.5rem 1.5rem;
+  color: var(--sky--light);
+  font-style: italic;
+}
+
+/* Responsive comparison table inside rich text */
+.blog-richtext .st-table-container { overflow-x: auto; margin: 2rem 0; }
+.blog-richtext .st-comparison-table { width: 100%; border-collapse: collapse; min-width: 500px; border: 1px solid #333; }
+.blog-richtext .st-comparison-table thead th { background: #242424; color: #fff; padding: 12px 15px; font-size: 13px; text-align: left; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.blog-richtext .st-comparison-table tbody tr { border-bottom: 1px solid #2a2a2a; }
+.blog-richtext .st-comparison-table tbody tr:nth-child(even) { background: #1f1f1f; }
+.blog-richtext .st-comparison-table td { padding: 12px 15px; font-size: 15px; color: var(--sky--base); vertical-align: top; line-height: 1.5; }
+.blog-richtext .st-comparison-table td:first-child { font-weight: 700; color: #fff; border-right: 1px solid #2a2a2a; }
+.blog-richtext .st-highlight { background: var(--brand--base); color: #0d0d0e; padding: 2px 7px; font-size: 0.85em; border-radius: 4px; display: inline-block; font-weight: 700; }
