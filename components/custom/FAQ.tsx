@@ -142,7 +142,7 @@ export default function FAQ() {
               style={{
                 fontFamily: "superscore-xwide-open-vf, sans-serif",
                 fontSize: "clamp(2rem, 7.22vw, 104px)",
-                fontWeight: 400,
+                fontWeight: 600,
                 lineHeight: "100%",
                 color: "var(--brand--base)",
                 opacity: 1,
@@ -155,7 +155,7 @@ export default function FAQ() {
               style={{
                 fontFamily: "superscore-xwide-open-vf, sans-serif",
                 fontSize: "clamp(2rem, 7.22vw, 104px)",
-                fontWeight: 400,
+                fontWeight: 600,
                 lineHeight: "100%",
                 color: "var(--brand--base)",
                 opacity: 1,
@@ -180,7 +180,7 @@ export default function FAQ() {
               }}
             >
               {/* Logo heading */}
-              <div className="w-full scale-250 flex justify-center items-center my-4 md:my-8">
+              <div className="w-full scale-200 md:scale-250 flex justify-center items-center my-4 md:my-8">
                 <Logo />
               </div>
 

@@ -124,7 +124,7 @@ export default function Cases() {
               style={{
                 fontFamily: "superscore-xwide-open-vf, sans-serif",
                 fontSize: "clamp(2rem, 7.22vw, 104px)",
-                fontWeight: 400,
+                fontWeight: 600,
                 lineHeight: "100%",
                 color: "var(--brand--base)",
                 opacity: 1,
@@ -137,7 +137,7 @@ export default function Cases() {
               style={{
                 fontFamily: "superscore-xwide-open-vf, sans-serif",
                 fontSize: "clamp(2rem, 7.22vw, 104px)",
-                fontWeight: 400,
+                fontWeight: 600,
                 lineHeight: "100%",
                 color: "var(--brand--base)",
                 opacity: 1,

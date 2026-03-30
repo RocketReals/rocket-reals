@@ -40,7 +40,7 @@ export default function RootLayout({
       <head>
         <HubSpotScript />
       </head>
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <ToastProvider>
           <LeadFormProvider>
             <Header/>

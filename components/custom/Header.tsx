@@ -92,7 +92,8 @@ function LogoMarquee() {
               alt={logo.alt}
               width={80}
               height={28}
-              loading="lazy"
+              loading={i < 6 ? "eager" : "lazy"}
+              priority={i < 6}
               className="min-w-18.75 min-h-7.5 w-auto object-contain pointer-events-none filter-[brightness(0%)_invert()_grayscale(100000%)]"
             />
           </div>

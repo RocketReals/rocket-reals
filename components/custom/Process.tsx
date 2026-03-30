@@ -139,7 +139,7 @@ function LogoMarquee() {
             <img
               src={logo.src}
               alt={logo.alt}
-              loading="lazy"
+              loading={i < 6 ? "eager" : "lazy"}
               style={{
                 filter: "brightness(0%) invert() grayscale(100000%)",
                 objectFit: "contain",

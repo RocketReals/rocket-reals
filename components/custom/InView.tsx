@@ -93,7 +93,7 @@ export default function InView({
     <Tag
       ref={ref as Ref<HTMLDivElement>}
       className={[
-        "transition-all ease-out will-change-transform",
+        "transition-all ease-out",
         duration,
         delay,
         visible,

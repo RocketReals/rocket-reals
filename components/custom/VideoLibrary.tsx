@@ -1,12 +1,28 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Logo from "./Logo";
 import CTABtn from "./CTABtn";
 import { VideoItem } from "@/types";
 import { VideoCarousel } from "./carousels/VideoCarousel";
 
-// ─── Types ───────────────────────────────────────────────────────────────────
+// ─── YouTube helper ───────────────────────────────────────────────────────────
+
+function getYouTubeId(url: string): string | null {
+  try {
+    const u = new URL(url);
+    if (!u.hostname.includes("youtube.com") && !u.hostname.includes("youtu.be")) return null;
+    const shortsMatch = u.pathname.match(/\/shorts\/([^/?&]+)/);
+    if (shortsMatch) return shortsMatch[1];
+    const v = u.searchParams.get("v");
+    if (v) return v;
+    if (u.hostname.includes("youtu.be")) return u.pathname.slice(1);
+    return null;
+  } catch {
+    return null;
+  }
+}
 
 
 
@@ -15,28 +31,28 @@ import { VideoCarousel } from "./carousels/VideoCarousel";
 const VIDEOS: VideoItem[] = [
   {
     id: "masa",
-    src: "https://street-talk-media.b-cdn.net/ST/Masa_Video1.mp4",
+    src: "https://www.youtube.com/shorts/JpnIqNFcbsI?feature=share",
     category: "food-beverage",
     demo: "neutral",
     location: "new-york-city",
   },
   {
     id: "portland-leather-goods",
-    src: "https://street-talk-media.b-cdn.net/ST/PortlandLeather_Angle2_Video4.mp4",
+    src: "https://youtube.com/shorts/9KBUadBruTQ?si=pGvs-ptRKaTMT6MF",
     category: "apparel-accessories-tnesn",
     demo: "female",
     location: "new-york-city",
   },
   {
     id: "larineco",
-    src: "https://street-talk-media.b-cdn.net/ST/Larine_Angle2_Video5.mp4",
+    src: "https://youtube.com/shorts/MY5ss_n6md8?si=pz6ExssVj56uUoTZ",
     category: "health-beauty",
     demo: "neutral",
     location: "new-york-city",
   },
   {
     id: "moonbrew",
-    src: "https://street-talk-media.b-cdn.net/ST/MoonBrew_Video5.mp4",
+    src: "https://youtube.com/shorts/claaC740kkU?si=ZbtnbgqXw-04vo_9",
     category: "nutritional-supplements",
     demo: "neutral",
     location: "new-york-city",
@@ -225,6 +241,16 @@ export default function VideoLibrary() {
   const [muted, setMuted] = useState(true);
   const [showMute, setShowMute] = useState(false);
 
+  // Responsive: detect mobile
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    setIsMobile(mq.matches);
+    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
+
   const lightboxVideoRef = useRef<HTMLVideoElement>(null);
 
   // Filtered videos
@@ -234,6 +260,11 @@ export default function VideoLibrary() {
     if (demoFilter && v.demo !== demoFilter) return false;
     return true;
   });
+
+  // Derived — current lightbox video info
+  const currentVideo = filtered[lightboxIndex];
+  const currentYouTubeId = currentVideo ? getYouTubeId(currentVideo.src) : null;
+  const isYouTube = !!currentYouTubeId;
 
   // Keyboard nav for lightbox
   useEffect(() => {
@@ -254,9 +285,14 @@ export default function VideoLibrary() {
     return () => window.removeEventListener("keydown", handler);
   }, [lightboxOpen, filtered.length]);
 
-  // Load video when lightbox index changes
+  // Load video when lightbox index changes (MP4 only)
   useEffect(() => {
     if (!lightboxOpen) return;
+    if (isYouTube) {
+      // YouTube — no <video> element needed, iframe handles it
+      setShowMute(false);
+      return;
+    }
     const vid = lightboxVideoRef.current;
     if (!vid) return;
     const src = filtered[lightboxIndex]?.src;
@@ -267,7 +303,7 @@ export default function VideoLibrary() {
       vid.play().catch(() => {});
       setShowMute(true);
     }
-  }, [lightboxOpen, lightboxIndex, filtered]);
+  }, [lightboxOpen, lightboxIndex, filtered, isYouTube]);
 
   // Sync muted
   useEffect(() => {
@@ -294,176 +330,353 @@ export default function VideoLibrary() {
 
   return (
     <>
-      {/* ── Lightbox ────────────────────────────────────────────────────── */}
-      {lightboxOpen && (
+      {/* ── Lightbox — rendered into document.body via portal (escapes InView stacking context) ── */}
+      {lightboxOpen && createPortal(
         <div
-          className="fixed inset-0 z-99999 w-screen h-screen max-w-full max-h-screen overflow-hidden flex flex-col"
-          style={{ backgroundColor: "#0d0d0f", padding: "5vh 20px 12px" }}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 99999,
+            display: "flex",
+            flexDirection: "column",
+            width: "100vw",
+            maxWidth: "100vw",
+            height: "100dvh",
+            maxHeight: "100dvh",
+            overflow: "hidden",
+            background: "radial-gradient(circle, #333 0%, #000 100%)",
+          }}
         >
-          <section className="w-full h-full flex flex-col">
-            <div className="relative h-full flex flex-col max-w-125 mx-auto w-full">
-              {/* Texts (ESC / arrows hint) */}
-              <div
-                className="absolute top-0 left-0 right-0 flex justify-between items-center max-w-125 mx-auto"
-                style={{ marginTop: "-3.5vh" }}
-              >
-                <p
-                  className="uppercase relative"
-                  style={{
-                    color: "#e5e5e5",
-                    letterSpacing: "-0.01rem",
-                    fontSize: "1.8vh",
-                  }}
-                >
-                  ESCape to close
+          {isMobile ? (
+            /* ══════════════════════════════════════════════════
+               MOBILE LAYOUT
+               - Video fills most of the screen (9:16 centered)
+               - Nav bar at the bottom: [prev] [close] [mute?] [next]
+               ══════════════════════════════════════════════════ */
+            <>
+              {/* Top hint bar */}
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 16px 0", flexShrink: 0 }}>
+                <p style={{ color: "var(--sky--lighter)", textTransform: "uppercase", fontSize: "0.65rem", letterSpacing: "0.04em", margin: 0 }}>
+                  ESC to close
                 </p>
-                <p
-                  className="uppercase relative"
-                  style={{
-                    color: "#e5e5e5",
-                    letterSpacing: "-0.01rem",
-                    fontSize: "1.8vh",
-                  }}
-                >
-                  ⬆ and ⬇ to browse
+                <p style={{ color: "var(--sky--lighter)", textTransform: "uppercase", fontSize: "0.65rem", letterSpacing: "0.04em", margin: 0 }}>
+                  ⬆ ⬇ to browse
                 </p>
               </div>
 
-              {/* Video frame */}
-              <div className="aspect-9/16 bg-black rounded-2xl w-full max-w-125 mx-auto h-full max-h-full overflow-visible relative">
-                <div className="w-full h-full relative overflow-visible">
-                  <div className="w-full h-full relative">
-                    <div className="absolute inset-0">
-                      <video
-                        ref={lightboxVideoRef}
-                        playsInline
-                        loop
-                        className="w-full h-full"
-                        style={{ objectFit: "contain" }}
-                      >
-                        <source src="" type="video/mp4" />
-                      </video>
-                    </div>
-                  </div>
-                </div>
+              {/* Video — fills remaining height */}
+              <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "8px 16px", minHeight: 0 }}>
+                <div
+                  style={{
+                    aspectRatio: "9/16",
+                    width: "auto",
+                    height: "100%",
+                    maxWidth: "100%",
+                    backgroundColor: "#000",
+                    borderRadius: "0.75rem",
+                    position: "relative",
+                    overflow: "hidden",
+                  }}
+                >
+                  {isYouTube && currentYouTubeId ? (
+                    <iframe
+                      key={currentYouTubeId}
+                      style={{ width: "100%", height: "100%", border: "none" }}
+                      src={`https://www.youtube.com/embed/${currentYouTubeId}?autoplay=1&mute=${muted ? 1 : 0}&loop=1&playlist=${currentYouTubeId}&controls=1&modestbranding=1&playsinline=1&rel=0`}
+                      allow="autoplay; encrypted-media"
+                      allowFullScreen
+                      title="YouTube video"
+                    />
+                  ) : (
+                    <video
+                      ref={lightboxVideoRef}
+                      playsInline
+                      loop
+                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    >
+                      <source src="" type="video/mp4" />
+                    </video>
+                  )}
 
-                {/* CTA overlay bottom */}
-                <div className="absolute bottom-0 left-0 right-0 z-9 p-2 pb-2">
-                  <a
-                    href="#"
-                    className="flex items-center justify-center gap-2 px-4 h-10 rounded-lg w-full"
-                    style={{
-                      border: "3px solid var(--brand--lightest)",
-                      backgroundColor: "var(--brand--base)",
-                      color: "white",
-                      fontFamily: "Inter, sans-serif",
-                      fontSize: "0.875rem",
-                      fontWeight: 600,
-                    }}
-                    onClick={(e) => e.preventDefault()}
-                  >
-                    <span>Book Your Call</span>
-                    <i className="ph ph-calendar-blank text-base" />
-                  </a>
+                  {/* CTA overlay bottom */}
+                  {/* <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "0 8px 8px", zIndex: 2 }}>
+                   <CTABtn
+                   buttonsRef={buttonsRef}
+                   />
+                  </div> */}
                 </div>
               </div>
 
-              {/* Nav buttons (right side) */}
-              <div
-                className="absolute flex flex-col gap-3 items-center"
-                style={{
-                  right: "-6rem",
-                  top: "50%",
-                  transform: "translateY(-50%)",
-                  margin: "auto 0",
-                }}
-              >
+              {/* Bottom nav bar */}
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "1rem", padding: "8px 16px 16px", flexShrink: 0 }}>
                 {/* Prev */}
                 <button
-                  onClick={() =>
-                    setLightboxIndex((i) => Math.max(0, i - 1))
-                  }
-                  disabled={lightboxIndex === 0}
-                  aria-label="Previous slide"
-                  className="flex items-center justify-center w-16 h-16 rounded-full border cursor-pointer transition-all duration-300 ease-in-out"
+                  onClick={() => setLightboxIndex((i) => Math.max(0, i - 1))}
+                  aria-label="Previous"
                   style={{
-                    borderColor: "var(--sky--lighter)",
-                    color: "var(--sky--lighter)",
+                    border: "1px solid var(--sky--lighter)", color: "var(--sky--lighter)",
+                    cursor: "pointer", borderRadius: "100%", display: "flex",
+                    justifyContent: "center", alignItems: "center",
+                    width: "3rem", height: "3rem", background: "transparent",
                     opacity: lightboxIndex === 0 ? 0.2 : 1,
                     pointerEvents: lightboxIndex === 0 ? "none" : "auto",
+                    transition: "all 0.2s ease",
                   }}
-                  onMouseEnter={e => { if (lightboxIndex !== 0) { (e.currentTarget as HTMLElement).style.borderColor = "var(--brand--light)"; (e.currentTarget as HTMLElement).style.color = "var(--brand--light)"; } }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = "var(--sky--lighter)"; (e.currentTarget as HTMLElement).style.color = "var(--sky--lighter)"; }}
                 >
-                  <i className="ph ph-caret-up text-2xl" />
+                  <i className="ph ph-caret-up" style={{ fontSize: "1.25rem" }} />
                 </button>
 
                 {/* Close */}
                 <button
                   onClick={closeLightbox}
                   aria-label="Close"
-                  className="flex items-center justify-center w-10 h-10 rounded-full border cursor-pointer transition-all duration-300 ease-in-out"
-                  style={{ borderColor: "var(--sky--lighter)", color: "var(--sky--lighter)" }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = "var(--brand--light)"; (e.currentTarget as HTMLElement).style.color = "var(--brand--light)"; }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = "var(--sky--lighter)"; (e.currentTarget as HTMLElement).style.color = "var(--sky--lighter)"; }}
+                  style={{
+                    border: "1px solid var(--sky--lighter)", color: "var(--sky--lighter)",
+                    cursor: "pointer", borderRadius: "100%", display: "flex",
+                    justifyContent: "center", alignItems: "center",
+                    width: "2.5rem", height: "2.5rem", background: "transparent",
+                    transition: "all 0.2s ease",
+                  }}
                 >
-                  <i className="ph ph-x text-xl" />
+                  <i className="ph ph-x" style={{ fontSize: "1rem" }} />
                 </button>
+
+                {/* Mute (MP4 only) */}
+                {showMute && (
+                  <button
+                    onClick={() => setMuted((m) => !m)}
+                    aria-label={muted ? "Unmute" : "Mute"}
+                    style={{
+                      border: "1px solid var(--sky--lighter)", color: "var(--sky--lighter)",
+                      cursor: "pointer", borderRadius: "100%", display: "flex",
+                      justifyContent: "center", alignItems: "center",
+                      width: "2.5rem", height: "2.5rem", background: "transparent",
+                      transition: "all 0.2s ease",
+                    }}
+                  >
+                    <i className={muted ? "ph ph-speaker-simple-slash" : "ph ph-speaker-simple-high"} style={{ fontSize: "1rem" }} />
+                  </button>
+                )}
 
                 {/* Next */}
                 <button
-                  onClick={() =>
-                    setLightboxIndex((i) =>
-                      Math.min(filtered.length - 1, i + 1)
-                    )
-                  }
-                  disabled={lightboxIndex === filtered.length - 1}
-                  aria-label="Next slide"
-                  className="flex items-center justify-center w-16 h-16 rounded-full border cursor-pointer transition-all duration-300 ease-in-out"
+                  onClick={() => setLightboxIndex((i) => Math.min(filtered.length - 1, i + 1))}
+                  aria-label="Next"
                   style={{
-                    borderColor: "var(--sky--lighter)",
-                    color: "var(--sky--lighter)",
+                    border: "1px solid var(--sky--lighter)", color: "var(--sky--lighter)",
+                    cursor: "pointer", borderRadius: "100%", display: "flex",
+                    justifyContent: "center", alignItems: "center",
+                    width: "3rem", height: "3rem", background: "transparent",
                     opacity: lightboxIndex === filtered.length - 1 ? 0.2 : 1,
                     pointerEvents: lightboxIndex === filtered.length - 1 ? "none" : "auto",
+                    transition: "all 0.2s ease",
                   }}
-                  onMouseEnter={e => { if (lightboxIndex !== filtered.length - 1) { (e.currentTarget as HTMLElement).style.borderColor = "var(--brand--light)"; (e.currentTarget as HTMLElement).style.color = "var(--brand--light)"; } }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = "var(--sky--lighter)"; (e.currentTarget as HTMLElement).style.color = "var(--sky--lighter)"; }}
                 >
-                  <i className="ph ph-caret-down text-2xl" />
+                  <i className="ph ph-caret-down" style={{ fontSize: "1.25rem" }} />
                 </button>
               </div>
-            </div>
-          </section>
-
-          {/* Mute toggle */}
-          {showMute && (
-            <div
-              className="fixed bottom-0 left-1/2 -translate-x-1/2 z-1001 transition-[margin-bottom] duration-200"
-              style={{
-                transitionTimingFunction: "cubic-bezier(.626,.163,.351,.923)",
-                marginBottom: showMute ? "1rem" : "-200px",
-              }}
-            >
-              <button
-                onClick={() => setMuted((m) => !m)}
-                className="flex flex-col items-center gap-2 cursor-pointer"
+            </>
+          ) : (
+            /* ══════════════════════════════════════════════════
+               DESKTOP LAYOUT — mirrors the original site
+               - 9/16 viewer centered, padding 5vh 20px 12px
+               - Nav column absolutely positioned 6rem to the right
+               ══════════════════════════════════════════════════ */
+            <div style={{ flex: 1, display: "flex", flexDirection: "column", padding: "5vh 20px 12px", overflow: "hidden" }}>
+              {/* library-lightbox-viewer */}
+              <div
+                style={{
+                  aspectRatio: "9/16",
+                  display: "flex",
+                  flexFlow: "column" as const,
+                  width: "100%",
+                  maxWidth: "none",
+                  height: "100%",
+                  maxHeight: "none",
+                  margin: "auto",
+                  padding: 0,
+                  position: "relative",
+                }}
               >
-                <div className="flex items-center justify-center w-12 h-12 rounded-full bg-white text-[#242424] overflow-hidden">
-                  <i
-                    className={`${muted ? "ph ph-speaker-simple-slash" : "ph ph-speaker-simple-high"} text-xl`}
-                  />
-                </div>
-                <p
-                  className="text-white text-center font-[Inter,sans-serif] text-sm font-medium"
-                  style={{ lineHeight: "80%" }}
+                {/* library-lightbox-controls-wrapper */}
+                <div
+                  style={{
+                    maxWidth: "500px",
+                    height: "100%",
+                    margin: "auto",
+                    position: "relative",
+                    width: "100%",
+                  }}
                 >
-                  {muted ? "Unmute" : "Mute"}
-                </p>
-              </button>
+                  {/* Hint texts — absolute top */}
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      position: "absolute",
+                      inset: "0% 0% auto",
+                      marginTop: "-3.5vh",
+                    }}
+                  >
+                    <p style={{ color: "var(--sky--lighter)", letterSpacing: "-0.01rem", textTransform: "uppercase", fontSize: "1.8vh", margin: 0 }}>
+                      ESCape to close
+                    </p>
+                    <p style={{ color: "var(--sky--lighter)", letterSpacing: "-0.01rem", textTransform: "uppercase", fontSize: "1.8vh", margin: 0 }}>
+                      ⬆ and ⬇ to browse
+                    </p>
+                  </div>
+
+                  {/* library-lightbox-wrapper */}
+                  <div
+                    style={{
+                      aspectRatio: "9/16",
+                      backgroundColor: "#000",
+                      borderRadius: "1rem",
+                      width: "100%",
+                      maxWidth: "500px",
+                      height: "100%",
+                      maxHeight: "100%",
+                      margin: "auto",
+                      padding: 0,
+                      position: "relative",
+                      overflow: "visible",
+                    }}
+                  >
+                    {/* library-lightbox-frame */}
+                    <div
+                      style={{
+                        aspectRatio: "9/16",
+                        width: "100%",
+                        height: "100%",
+                        paddingBottom: 0,
+                        position: "relative",
+                        overflow: "hidden",
+                        borderRadius: "1rem",
+                      }}
+                    >
+                      {isYouTube && currentYouTubeId ? (
+                        <iframe
+                          key={currentYouTubeId}
+                          style={{ width: "100%", height: "100%", border: "none", objectFit: "fill" }}
+                          src={`https://www.youtube.com/embed/${currentYouTubeId}?autoplay=1&mute=${muted ? 1 : 0}&loop=1&playlist=${currentYouTubeId}&controls=1&modestbranding=1&playsinline=1&rel=0`}
+                          allow="autoplay; encrypted-media"
+                          allowFullScreen
+                          title="YouTube video"
+                        />
+                      ) : (
+                        <video
+                          ref={lightboxVideoRef}
+                          playsInline
+                          loop
+                          style={{ width: "100%", height: "100%", objectFit: "fill" }}
+                        >
+                          <source src="" type="video/mp4" />
+                        </video>
+                      )}
+                    </div>
+
+                    {/* CTA — absolute bottom */}
+                    <div style={{ position: "absolute", inset: "auto 0% 0%", zIndex: 9, padding: "0 8px 8px" }}>
+                      <CTABtn 
+                      buttonsRef={buttonsRef}
+                      />
+                    </div>
+
+                    {/* Nav column — 6rem to the right, vertically centered */}
+                    <div
+                      style={{
+                        display: "flex",
+                        flexFlow: "column" as const,
+                        gap: "0.75rem",
+                        justifyContent: "flex-start",
+                        alignItems: "center",
+                        position: "absolute",
+                        inset: "50% -6rem auto auto",
+                        transform: "translateY(-50%)",
+                      }}
+                    >
+                      {/* Prev */}
+                      <button
+                        onClick={() => setLightboxIndex((i) => Math.max(0, i - 1))}
+                        aria-label="Previous"
+                        style={{
+                          border: "1px solid var(--sky--lighter)", color: "var(--sky--lighter)",
+                          cursor: "pointer", borderRadius: "100%", display: "flex",
+                          justifyContent: "center", alignItems: "center",
+                          width: "4rem", height: "4rem",
+                          transition: "all 0.25s ease-in-out", background: "transparent",
+                          opacity: lightboxIndex === 0 ? 0.2 : 1,
+                          pointerEvents: lightboxIndex === 0 ? "none" : "auto",
+                        }}
+                        onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = "var(--brand--light)"; (e.currentTarget as HTMLElement).style.color = "var(--brand--light)"; (e.currentTarget as HTMLElement).style.backgroundColor = "rgba(0,0,0,0.2)"; }}
+                        onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = "var(--sky--lighter)"; (e.currentTarget as HTMLElement).style.color = "var(--sky--lighter)"; (e.currentTarget as HTMLElement).style.backgroundColor = "transparent"; }}
+                      >
+                        <i className="ph ph-caret-up" style={{ fontSize: "1.5rem" }} />
+                      </button>
+
+                      {/* Close + Mute row */}
+                      <div style={{ display: "flex", gap: "0.5rem" }}>
+                        <button
+                          onClick={closeLightbox}
+                          aria-label="Close"
+                          style={{
+                            border: "1px solid var(--sky--lighter)", color: "var(--sky--lighter)",
+                            cursor: "pointer", borderRadius: "100%", display: "flex",
+                            justifyContent: "center", alignItems: "center",
+                            width: "2.5rem", height: "2.5rem",
+                            transition: "all 0.25s ease-in-out", background: "transparent",
+                          }}
+                          onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = "var(--brand--light)"; (e.currentTarget as HTMLElement).style.color = "var(--brand--light)"; (e.currentTarget as HTMLElement).style.backgroundColor = "rgba(0,0,0,0.2)"; }}
+                          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = "var(--sky--lighter)"; (e.currentTarget as HTMLElement).style.color = "var(--sky--lighter)"; (e.currentTarget as HTMLElement).style.backgroundColor = "transparent"; }}
+                        >
+                          <i className="ph ph-x" style={{ fontSize: "1rem" }} />
+                        </button>
+                        {showMute && (
+                          <button
+                            onClick={() => setMuted((m) => !m)}
+                            aria-label={muted ? "Unmute" : "Mute"}
+                            style={{
+                              border: "1px solid var(--sky--lighter)", color: "var(--sky--lighter)",
+                              cursor: "pointer", borderRadius: "100%", display: "flex",
+                              justifyContent: "center", alignItems: "center",
+                              width: "2.5rem", height: "2.5rem",
+                              transition: "all 0.25s ease-in-out", background: "transparent",
+                            }}
+                            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = "var(--brand--light)"; (e.currentTarget as HTMLElement).style.color = "var(--brand--light)"; (e.currentTarget as HTMLElement).style.backgroundColor = "rgba(0,0,0,0.2)"; }}
+                            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = "var(--sky--lighter)"; (e.currentTarget as HTMLElement).style.color = "var(--sky--lighter)"; (e.currentTarget as HTMLElement).style.backgroundColor = "transparent"; }}
+                          >
+                            <i className={muted ? "ph ph-speaker-simple-slash" : "ph ph-speaker-simple-high"} style={{ fontSize: "1rem" }} />
+                          </button>
+                        )}
+                      </div>
+
+                      {/* Next */}
+                      <button
+                        onClick={() => setLightboxIndex((i) => Math.min(filtered.length - 1, i + 1))}
+                        aria-label="Next"
+                        style={{
+                          border: "1px solid var(--sky--lighter)", color: "var(--sky--lighter)",
+                          cursor: "pointer", borderRadius: "100%", display: "flex",
+                          justifyContent: "center", alignItems: "center",
+                          width: "4rem", height: "4rem",
+                          transition: "all 0.25s ease-in-out", background: "transparent",
+                          opacity: lightboxIndex === filtered.length - 1 ? 0.2 : 1,
+                          pointerEvents: lightboxIndex === filtered.length - 1 ? "none" : "auto",
+                        }}
+                        onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = "var(--brand--light)"; (e.currentTarget as HTMLElement).style.color = "var(--brand--light)"; (e.currentTarget as HTMLElement).style.backgroundColor = "rgba(0,0,0,0.2)"; }}
+                        onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = "var(--sky--lighter)"; (e.currentTarget as HTMLElement).style.color = "var(--sky--lighter)"; (e.currentTarget as HTMLElement).style.backgroundColor = "transparent"; }}
+                      >
+                        <i className="ph ph-caret-down" style={{ fontSize: "1.5rem" }} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           )}
         </div>
-      )}
+      , document.body)}
 
       {/* ── Main Section ─────────────────────────────────────────────────── */}
       <section
@@ -484,7 +697,7 @@ export default function VideoLibrary() {
                 style={{
                   fontFamily: "superscore-xwide-open-vf, sans-serif",
                   fontSize: "clamp(2rem, 7.22vw, 104px)",
-                  fontWeight: 500,
+                  fontWeight: 600,
                   lineHeight: "100%",
                   color: "var(--brand--base)",
                   opacity: 1,
@@ -498,7 +711,7 @@ export default function VideoLibrary() {
                 style={{
                   fontFamily: "superscore-xwide-open-vf, sans-serif",
                   fontSize: "clamp(2rem, 7.22vw, 104px)",
-                  fontWeight: 500,
+                  fontWeight: 600,
                   lineHeight: "100%",
                   color: "var(--brand--base)",
                   opacity: 1,
@@ -532,9 +745,11 @@ export default function VideoLibrary() {
               <div
                 className="rounded-lg border border-(--ink-light) bg-(--black--light) p-1"
               >
-                <div className="flex flex-row items-center justify-between gap-2 w-full px-2">
+                <div className="flex flex-col md:flex-row items-center justify-between gap-2 w-full px-2">
                 <Logo />
+                <div className="hidden md:block">
                 <CTABtn buttonsRef={buttonsRef} />
+                </div>
                 </div>
               </div>
 

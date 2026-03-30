@@ -89,7 +89,7 @@ export default function Hero() {
      * bg: #050505 (--black--dark), height:100vh, min-height:900px (desktop)
      * tablet ≤991px: height:auto, max-height:100vh
      */
-    <section className="relative bg-(--black--dark) h-[85vh] md:h-[95vh] md:max-h-250 max-w-360 mx-auto overflow-hidden">
+    <section className="relative bg-(--black--dark) h-screen max-w-360 mx-auto overflow-hidden">
 
       {/* ── hero-meta TOP (absolute, mt-24) ── hidden on tablet */}
       <div className="absolute inset-x-0 top-0 mt-24 z-10 max-[991px]:hidden">
@@ -120,24 +120,13 @@ export default function Hero() {
 
             {/* hero-video-embed: absolute inset-0, object-cover */}
             <div className="absolute inset-0 w-full h-full">
-              <video
-                playsInline
-                muted
-                autoPlay
-                loop
-                preload="metadata"
-                className="w-full h-full object-cover"
-                poster="https://cdn.prod.website-files.com/6912b0cdca70f42604770248/69792b280964fd185b6df35b_Klip%20Video%20Still%202026-01-27%200352pm.webp"
-              >
-                {/* WebM — Chrome/Firefox/Edge */}
-                <source src="https://street-talk-media.b-cdn.net/Website%20Hero/hero-360.webm" type="video/webm" media="(max-width: 480px)" />
-                <source src="https://street-talk-media.b-cdn.net/Website%20Hero/hero-540.webm" type="video/webm" media="(max-width: 768px)" />
-                <source src="https://street-talk-media.b-cdn.net/Website%20Hero/hero-720.webm" type="video/webm" />
-                {/* MP4 — Safari / iOS fallback */}
-                <source src="https://street-talk-media.b-cdn.net/Website%20Hero/hero-360.mp4" type="video/mp4" media="(max-width: 480px)" />
-                <source src="https://street-talk-media.b-cdn.net/Website%20Hero/hero-540.mp4" type="video/mp4" media="(max-width: 768px)" />
-                <source src="https://street-talk-media.b-cdn.net/Website%20Hero/hero-720.mp4" type="video/mp4" />
-              </video>
+              <iframe
+                src="https://www.youtube.com/embed/5bztu4N8lu4?autoplay=1&mute=1&loop=1&playlist=5bztu4N8lu4&controls=0&modestbranding=1&playsinline=1&rel=0&disablekb=1"
+                allow="autoplay; encrypted-media"
+                className="w-full h-full"
+                style={{ border: "none", pointerEvents: "none" }}
+                title="Hero video"
+              />
             </div>
 
             {/* mask bottom */}
@@ -146,7 +135,7 @@ export default function Hero() {
 
           {/* ── hero-content-inner: absolute inset-0, flex col, center ──
                desktop: justify-start | tablet: justify-end */}
-          <div className="absolute inset-0 flex flex-col items-center justify-start gap-8 text-center max-[991px]:justify-end max-[991px]:items-center">
+          <div className="absolute bottom-36 inset-0 flex flex-col items-center justify-start gap-8 text-center max-[991px]:justify-end max-[991px]:items-center">
 
             {/* hero-heading-wrapper: flex col, items-center, gap-4, mt-[132px] */}
             <div ref={headingRef} className="flex flex-col items-center gap-4 mt-33">

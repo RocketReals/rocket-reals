@@ -129,7 +129,7 @@ export default function Footer() {
           {/* .footer-inner → flex column, gap 1.5rem */}
           <div className="flex flex-col gap-6">
             {/* .footer-link-groups → flex, justify-content: space-between, gap 1rem, wrap */}
-            <div className="flex justify-between items-stretch gap-4 flex-wrap">
+            <div className="flex flex-col md:flex-row justify-between items-stretch gap-4 flex-wrap">
               {/* Column 1 — Company + Address */}
               <FooterLinkGroup heading="© 2026 Rocket Reels LLC">
                <span></span>
@@ -150,16 +150,16 @@ export default function Footer() {
               </FooterLinkGroup>
 
               {/* Column 4 — Newsletter */}
-              <FooterLinkGroup heading="Newsletter" newsletter>
+              {/* <FooterLinkGroup heading="Newsletter" newsletter>
                 <FooterNewsletterForm />
-              </FooterLinkGroup>
+              </FooterLinkGroup> */}
             </div>
             {/* .footer-meta → display:none in CSS, không render */}
           </div>
         </div>
 
         {/* .footer-logo → full width flex center; logo opacity 0.15 */}
-        <div className="scale-300 md:scale-500 lg:scale-600 my-20">
+        <div className="scale-200 md:scale-500 lg:scale-600 my-20">
           <Logo2 />
           </div>
       </div>
