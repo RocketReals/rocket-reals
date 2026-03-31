@@ -51,7 +51,7 @@ const TEXT_L: React.CSSProperties = {
 // ─── Logo Data ────────────────────────────────────────────────────────────────
 
 const LOGOS = [
-  { src: "/brand-logos/4Ps_large_on.png",  alt: "4Ps" },
+  { src: "/brand-logos/4Ps_large_On.png",  alt: "4Ps" },
   { src: "/brand-logos/eros_large_on.png",  alt: "Eros" },
   { src: "/brand-logos/Grab_large_off.png",  alt: "Grab" },
   { src: "/brand-logos/nwtg_large_off.png",  alt: "NWTG" },
