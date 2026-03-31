@@ -17,7 +17,7 @@ export const VideoCarousel = ({
   const scrollStart = useRef(0);
 
   // Tính width card theo container thực tế
-  const [cardWidth, setCardWidth] = useState<number | null>(null);
+  const [cardWidth, setCardWidth] = useState<number>(180); // default mobile fallback
 
   useEffect(() => {
     const GAP = 12;
@@ -30,9 +30,13 @@ export const VideoCarousel = ({
       else cols = 1.75;
       setCardWidth((containerW - GAP * (Math.floor(cols) - 1)) / cols);
     };
-    calculate();
+    // Delay 1 frame to ensure wrapRef has layout
+    const raf = requestAnimationFrame(calculate);
     window.addEventListener("resize", calculate);
-    return () => window.removeEventListener("resize", calculate);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", calculate);
+    };
   }, []);
 
   // Mouse drag to scroll
@@ -88,7 +92,7 @@ export const VideoCarousel = ({
           <VideoCard
             key={video.id}
             video={video}
-            widthStyle={cardWidth ? { width: cardWidth } : undefined}
+            widthStyle={{ width: cardWidth, flexShrink: 0, minWidth: 0 }}
             onClick={() => {
               if (!isDragging.current) onVideoClick(index);
             }}

@@ -325,7 +325,7 @@ function BlogCTA() {
 
 export default function BlogPage() {
   return (
-    <main style={{ backgroundColor: "#0d0d0f" }}>
+    <main className="overflow-x-hidden" style={{ backgroundColor: "#0d0d0f" }}>
       <BlogHero />
       <BlogDirectory />
       <BlogCTA />

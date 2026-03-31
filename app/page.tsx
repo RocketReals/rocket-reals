@@ -9,7 +9,7 @@ import InView from "@/components/custom/InView";
 
 export default function Home() {
   return (
-    <main>
+    <main className="overflow-x-hidden">
       {/* Hero — no delay, starts immediately */}
       <InView animation="fade-up" duration="duration-700">
         <Hero />

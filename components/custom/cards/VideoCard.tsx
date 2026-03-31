@@ -43,28 +43,34 @@ function YouTubeCard({
   widthStyle?: React.CSSProperties;
 }) {
   const [hovered, setHovered] = useState(false);
-  // Track whether iframe has been mounted at least once
   const [iframeMounted, setIframeMounted] = useState(false);
 
-  // Thumbnail URL — YouTube provides hq default thumbnail
   const thumbnail = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
-  // Embed URL — autoplay + muted so it starts on first hover
   const embedSrc = `https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&controls=0&modestbranding=1&playsinline=1&rel=0`;
 
-  const handleMouseEnter = () => {
+  const handleHoverStart = () => {
     setHovered(true);
-    if (!iframeMounted) setIframeMounted(true); // mount once, never unmount
+    if (!iframeMounted) setIframeMounted(true);
+  };
+
+  const handleClick = () => {
+    // On touch devices, first tap = hover/play; second tap = open lightbox
+    if (!hovered) {
+      handleHoverStart();
+    } else {
+      onClick();
+    }
   };
 
   return (
     <div
       className="cursor-pointer rounded-lg relative overflow-hidden shrink-0"
       style={{ aspectRatio: "9/16", ...widthStyle }}
-      onClick={onClick}
-      onMouseEnter={handleMouseEnter}
+      onClick={handleClick}
+      onMouseEnter={handleHoverStart}
       onMouseLeave={() => setHovered(false)}
     >
-      {/* Thumbnail — fades out on hover */}
+      {/* Thumbnail — fades out when hovered/playing */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={thumbnail}
@@ -73,10 +79,11 @@ function YouTubeCard({
         style={{
           opacity: hovered ? 0 : 1,
           filter: hovered ? "brightness(0.6)" : "brightness(1)",
+          pointerEvents: "none",
         }}
       />
 
-      {/* YouTube iframe — mounted once on first hover, hidden via opacity when not hovered */}
+      {/* YouTube iframe — mounted once on first hover, shown only when hovered */}
       {iframeMounted && (
         <iframe
           className="absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-300 ease-in-out"
