@@ -12,7 +12,7 @@ const DISPLAY_S: React.CSSProperties = {
 };
 
 const TEXT_L: React.CSSProperties = {
-  fontFamily: "univers-next-pro, sans-serif",
+  fontFamily: "Baloo 2, sans-serif",
   fontSize: "1.125rem",
   lineHeight: 1.2,
   fontWeight: 400,
@@ -20,7 +20,7 @@ const TEXT_L: React.CSSProperties = {
 };
 
 const TEXT_M: React.CSSProperties = {
-  fontFamily: "univers-next-pro, sans-serif",
+  fontFamily: "Baloo 2, sans-serif",
   fontSize: "1rem",
   lineHeight: 1.2,
   fontWeight: 400,

@@ -43,7 +43,7 @@ export default function NewsletterForm() {
     return (
       <p
         className="flex items-center gap-2 text-base font-medium"
-        style={{ color: "var(--brand--base)", fontFamily: "univers-next-pro, sans-serif" }}
+        style={{ color: "var(--brand--base)", fontFamily: "Baloo 2, sans-serif" }}
       >
         <span className="text-xl">✓</span> You&apos;re subscribed! Check your inbox.
       </p>
@@ -65,11 +65,11 @@ export default function NewsletterForm() {
             required: "Email is required",
             pattern: { value: /^\S+@\S+\.\S+$/, message: "Invalid email address" },
           })}
-          className="w-full bg-transparent outline-none pr-36"
+          className="w-full bg-transparent outline-none pr-36 placeholder:text-2xl"
           style={{
             border: "none",
             color: "#fff",
-            fontFamily: "univers-next-pro, sans-serif",
+            fontFamily: "Baloo 2, sans-serif",
             fontSize: "1.5rem",
             fontWeight: 500,
             lineHeight: "100%",
@@ -82,13 +82,17 @@ export default function NewsletterForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className=" absolute right-0 top-1/2 -translate-y-1/2 flex items-center gap-2 rounded-lg px-10 py-5 text-xl font-bold leading-none transition-opacity disabled:opacity-60 cursor-pointer hover:opacity-85"
+          className=" absolute right-0 top-[45%] -translate-y-1/2 flex items-center gap-2 rounded-md font-bold leading-none transition-opacity disabled:opacity-60 cursor-pointer hover:opacity-85"
           style={{
             backgroundColor: "var(--brand--base)",
             color: "#0D0D0E",
-            fontFamily: "univers-next-pro, sans-serif",
+            // fontFamily: "Baloo 2, sans-serif",
             border: "none",
             whiteSpace: "nowrap",
+            fontSize:"12px",
+            lineHeight:"100%",
+            padding:"10px 14px",
+            fontWeight: 700,
           }}
         >
           {isSubmitting ? "Sending…" : (

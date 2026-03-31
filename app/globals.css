@@ -154,7 +154,7 @@
 
   /* === TYPOGRAPHY TOKENS === */
   --font-primary:       univers-next-pro-condensed, sans-serif;  /* Heading condensed */
-  --font-secondary:     univers-next-pro, sans-serif;            /* Body text */
+  --font-secondary:     var(--font-ballo2), "Baloo 2", sans-serif;  /* Body text */
 
   /* === SPACING TOKENS === */
   --section-padding-2xs: 2rem;
@@ -172,6 +172,10 @@ body {
   background: var(--color-bg-dark);
   color: var(--color-text-body);
   font-family: var(--font-secondary);
+}
+
+p {
+  font-family: var(--font-ballo2), var(--font-secondary);
 }
 
 /* ── Custom Scrollbar ────────────────────────────────────────────────────────

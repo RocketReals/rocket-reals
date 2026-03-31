@@ -26,7 +26,7 @@ const DISPLAY_2XS: React.CSSProperties = {
 };
 
 const TEXT_L: React.CSSProperties = {
-  fontFamily: "univers-next-pro, sans-serif",
+  fontFamily: "Baloo 2, sans-serif",
   fontSize: "1.125rem",
   lineHeight: 1.2,
   fontWeight: 400,
@@ -59,45 +59,47 @@ function QuoteIcon() {
 
 // ─── Cases Data ───────────────────────────────────────────────────────────────
 
-const BASE = "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/";
-
 const CASES = [
   {
-    slug: "nobs-streettalk",
-    brand: "NOBS",
-    logo: `${BASE}691e0c8fa7addd08fb237b92_NOBS%20logo.avif`,
+    slug: "4ps-streettalk",
+    brand: "4Ps",
+    logoOff: "/brand-logos/4Ps_large_off.png",
+    logoOn:  "/brand-logos/4Ps_large_On.png",
     quote:
-      "I've found the StreetTalk videos best utilized to get people to stop the scroll, engage, and actually watch our videos. Other ad set follow up with a strong offer and CTA. While they have full funnel effects, no other creative we've tested has as high of an impact on the middle of the funnel.",
+      "I've found the RocketReels videos best utilized to get people to stop the scroll, engage, and actually watch our videos. Other ad set follow up with a strong offer and CTA. While they have full funnel effects, no other creative we've tested has as high of an impact on the middle of the funnel.",
     metrics: [
       { value: "2X", label: "6-second view rate of any other video." },
       { value: "+50%", label: "higher hook rate than other brand videos." },
     ],
   },
   {
-    slug: "settlemate-streettalk",
-    brand: "Settlemate",
-    logo: `${BASE}691e0f2319c2141fe9821106_Settlemate%20logo.svg`,
+    slug: "eros-streettalk",
+    brand: "Eros",
+    logoOff: "/brand-logos/eros_large_off.png",
+    logoOn:  "/brand-logos/eros_large_on.png",
     quote:
-      "Prior to StreetTalk, we had not found a winning creative for what was a brand new business. StreetTalk's creative helped us go from 0 to 1, effectively establishing product market fit.",
+      "Prior to RocketReels, we had not found a winning creative for what was a brand new business. RocketReels' creative helped us go from 0 to 1, effectively establishing product market fit.",
     metrics: [{ value: "20x", label: "spend increase." }],
   },
   {
-    slug: "louise-carter-streettalk",
-    brand: "Louise Carter",
-    logo: `${BASE}691e0fb2a9b7dae665490473_LOUISE%20CARTER%20LOGO.avif`,
+    slug: "grab-streettalk",
+    brand: "Grab",
+    logoOff: "/brand-logos/Grab_large_off.png",
+    logoOn:  "/brand-logos/Grab_large_on.png",
     quote:
-      "We are yet to find any better form of creative to truly convey our differentiators to our target audience. StreetTalk has been the best creative agency I've personally ever worked with.",
+      "We are yet to find any better form of creative to truly convey our differentiators to our target audience. RocketReels has been the best creative agency I've personally ever worked with.",
     metrics: [
       { value: "2.0x+", label: "ROAS" },
       { value: "+$200k", label: "spend increase" },
     ],
   },
   {
-    slug: "cloudy-streettalk",
-    brand: "Cloudy",
-    logo: `${BASE}698b4ae712de8468d6b902a7_Cloudy.png`,
+    slug: "nwtg-streettalk",
+    brand: "NWTG",
+    logoOff: "/brand-logos/nwtg_large_off.png",
+    logoOn:  "/brand-logos/nwtg_large_on.png",
     quote:
-      "I’ve found the RocketReels videos best utilized to get people to stop the scroll, engage, and actually watch our videos. Other ad set follow up with a strong offer and CTA. While they have full funnel effects, no other creative we've tested has as high of an impact on the middle of the funnel.",
+      "I've found the RocketReels videos best utilized to get people to stop the scroll, engage, and actually watch our videos. Other ad set follow up with a strong offer and CTA. While they have full funnel effects, no other creative we've tested has as high of an impact on the middle of the funnel.",
     metrics: [{ value: "2.63x+", label: "ROAS" }],
   },
 ];
@@ -165,7 +167,6 @@ export default function Cases() {
                     onClick={() => setActiveSlug(c.slug)}
                     className="flex items-center justify-center px-4 py-4 rounded-lg transition-all w-full bg-(--color-ink-base)"
                     style={{
-                      // backgroundColor: activeSlug === c.slug ? "#242424" : "transparent",
                       border: activeSlug === c.slug ? "1px solid #4d4d4d" : "1px solid transparent",
                       cursor: "pointer",
                     }}
@@ -173,7 +174,7 @@ export default function Cases() {
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={c.logo}
+                      src={activeSlug === c.slug ? c.logoOn : c.logoOff}
                       alt={c.brand}
                       loading="lazy"
                       style={{
@@ -181,15 +182,14 @@ export default function Cases() {
                         width: "auto",
                         maxWidth: "100px",
                         objectFit: "contain",
-                        filter: activeSlug === c.slug ? "brightness(0) invert(1)" : "brightness(0) invert(0.5)",
-                        transition: "filter 0.2s ease",
+                        transition: "opacity 0.2s ease",
                       }}
                     />
                   </button>
                 ))}
 
                 {/* Book Your Call CTA */}
-                <div className="hidden md:flex justify-center items-center w-full  px-0 py-4 bg-(--color-ink-base) h-[54px] rounded-md">
+                <div className="hidden md:flex justify-center items-center w-full px-0 py-4 bg-(--color-ink-base) h-[54px] rounded-md">
                   <CTABtn
                     buttonsRef={buttonsRef}
                   />
@@ -219,7 +219,7 @@ export default function Cases() {
                       <h3 style={{ ...DISPLAY_S, color: "var(--brand--lighter)" }}>{m.value}</h3>
                       <p
                         style={{
-                          fontFamily: "univers-next-pro, sans-serif",
+                          fontFamily: "Baloo 2, sans-serif",
                           fontSize: "1rem",
                           lineHeight: 1.2,
                           color: "#ccc",

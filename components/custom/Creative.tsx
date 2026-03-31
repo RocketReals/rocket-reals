@@ -26,7 +26,7 @@ const DISPLAY_2XS: React.CSSProperties = {
 };
 
 const TEXT_L: React.CSSProperties = {
-  fontFamily: "univers-next-pro, sans-serif",
+  fontFamily: "Baloo 2, sans-serif",
   fontSize: "1.125rem",
   lineHeight: 1.2,
   fontWeight: 400,
@@ -34,7 +34,7 @@ const TEXT_L: React.CSSProperties = {
 };
 
 const TEXT_M: React.CSSProperties = {
-  fontFamily: "univers-next-pro, sans-serif",
+  fontFamily: "Baloo 2, sans-serif",
   fontSize: "1rem",
   lineHeight: 1.2,
   fontWeight: 400,
@@ -53,8 +53,8 @@ const CREATIVE_CARDS = [
       </>
     ),
     image: {
-      src: "https://cdn.prod.website-files.com/6912b0cdca70f42604770248/6936f1b07d73a30434267b28_BuildsTrust.webp",
-      alt: "A young man in shorts and a t-shirt holds a microphone towards a man wearing a black hat, sunglasses, and a neon orange jacket in a park setting with autumn trees.",
+      src: "/creative-cards/creative-1.png",
+      alt: "Builds Trust",
     },
   },
   {
@@ -66,8 +66,8 @@ const CREATIVE_CARDS = [
       </>
     ),
     image: {
-      src: "https://cdn.prod.website-files.com/6912b0cdca70f42604770248/6936f1b0a18da2253c0ab452_CreatesCuriosity.webp",
-      alt: "Man in blue shirt interviews another man wrapped in a teal fabric standing near a fountain with buildings in the background.",
+      src: "/creative-cards/creative-2.png",
+      alt: "Creates Curiosity",
     },
   },
   {
@@ -80,8 +80,8 @@ const CREATIVE_CARDS = [
       </>
     ),
     image: {
-      src: "https://cdn.prod.website-files.com/6912b0cdca70f42604770248/6936f152a459e3cdc2813fd3_BEFAFE10-845A-40D2-A7BC-6C8A19D8AE99.webp",
-      alt: "Smiling man in a white shirt holding a tube of Liverfresh whitening toothpaste and a toothbrush near a fountain in a sunny park.",
+      src: "/creative-cards/creative-3.png",
+      alt: "Drives Conversion",
     },
   },
 ];

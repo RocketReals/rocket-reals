@@ -27,28 +27,10 @@ const ballo2 = Baloo_2(
 );
 
 const BRAND_LOGOS = [
-  { src: "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/69c4063543e4dcb6676235e2_hexclad%20logo.webp", alt: "hexclad" },
-  { src: "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/69c405786960aa38077911d9_DSC%20logo.webp", alt: "dollar-shave-club" },
-  { src: "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/69792a48428e516ee0faeeba_LemonPerf.webp", alt: "lemon-perfect" },
-  { src: "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/69792a4f9f20b4ecee6ce22a_Il.webp", alt: "il-makiage" },
-  { src: "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/69c4070ecf974f34a9b5eb82_Dr._Squatch_Horizontal.svg", alt: "dr-squatch" },
-  { src: "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/691e0fb2a9b7dae665490473_LOUISE%20CARTER%20LOGO.avif", alt: "louise-carter" },
-  { src: "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/691e0c8fa7addd08fb237b92_NOBS%20logo.avif", alt: "nobs" },
-  { src: "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/69792a6c2dd4226046227823_Settle.webp", alt: "settlemate" },
-  { src: "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/69792a71de4c85ad3e6e204c_Prize.webp", alt: "prize-picks" },
-  { src: "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/69792a76973ce7d2e06532ab_Ridge.webp", alt: "ridge" },
-  { src: "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/69792a7b152a1a2cc1e5c8d9_Nero.webp", alt: "nero" },
-  { src: "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/69792a8240a80034add007a0_Mizzen.webp", alt: "mizzen" },
-  { src: "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/69792a8717f543b0fa4a0641_Mikes.webp", alt: "mikes-hot" },
-  { src: "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/69792a8c8ad6395917ed1db9_Masa.webp", alt: "masa" },
-  { src: "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/69792a91ef44c8473d2f41dd_Gruns.webp", alt: "gruns" },
-  { src: "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/69792a95ec2980386a32818a_Freebird.webp", alt: "freebird" },
-  { src: "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/69792a9a561eef0e335013d5_Flux.webp", alt: "flux" },
-  { src: "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/69792aecbe30769334e5775d_Factor.webp", alt: "factor-meals" },
-  { src: "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/691b91492fce42b540f8d970_Craftd.webp", alt: "craftd" },
-  { src: "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/69792ae572817648ce8000db_Carnivore.webp", alt: "carnivore" },
-  { src: "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/69792adfc2f4c8842a038260_Cal.webp", alt: "cal-ai" },
-  { src: "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/691b911e27e2b48024615b6b_Brez.webp", alt: "brez" },
+  { src: "/brand-logos/4Ps_large_on.png",   alt: "4Ps" },
+  { src: "/brand-logos/eros_large_on.png",   alt: "Eros" },
+  { src: "/brand-logos/Grab_large_on.png",   alt: "Grab" },
+  { src: "/brand-logos/nwtg_large_on.png",   alt: "NWTG" },
 ];
 
 /* ─── Logo Marquee ─────────────────────────────
@@ -94,7 +76,7 @@ function LogoMarquee() {
               height={28}
               loading={i < 6 ? "eager" : "lazy"}
               priority={i < 6}
-              className="min-w-18.75 min-h-7.5 w-auto object-contain pointer-events-none filter-[brightness(0%)_invert()_grayscale(100000%)]"
+              className="min-w-18.75 min-h-7.5 w-auto object-contain pointer-events-none"
             />
           </div>
         ))}

@@ -70,7 +70,7 @@ function FAQItem({ q, a, open, onToggle }: { q: string; a: string; open: boolean
       >
         <h3
           style={{
-            fontFamily: "univers-next-pro, sans-serif",
+            fontFamily: "Baloo 2, sans-serif",
             fontSize: "1.125rem",
             lineHeight: 1.3,
             fontWeight: 600,
@@ -106,7 +106,7 @@ function FAQItem({ q, a, open, onToggle }: { q: string; a: string; open: boolean
         <p
           className="pb-5"
           style={{
-            fontFamily: "univers-next-pro, sans-serif",
+            fontFamily: "Baloo 2, sans-serif",
             fontSize: "1rem",
             lineHeight: 1.5,
             fontWeight: 400,

@@ -41,7 +41,7 @@ export default function FooterNewsletterForm() {
     return (
       <p
         className="text-sm font-medium m-0"
-        style={{ color: "var(--ink--light)", fontFamily: "univers-next-pro, sans-serif" }}
+        style={{ color: "var(--ink--light)", fontFamily: "Baloo 2, sans-serif" }}
       >
         ✓ You&apos;re subscribed!
       </p>
@@ -68,7 +68,7 @@ export default function FooterNewsletterForm() {
             border: "none",
             borderBottom: "1px solid var(--ink--light)",
             color: "var(--ink--light)",
-            fontFamily: "univers-next-pro, sans-serif",
+            fontFamily: "Baloo 2, sans-serif",
             fontSize: "0.9375rem",
             fontWeight: 500,
             lineHeight: "100%",
@@ -84,7 +84,7 @@ export default function FooterNewsletterForm() {
           style={{
             backgroundColor: "var(--ink--light)",
             color: "var(--brand--base)",
-            fontFamily: "univers-next-pro, sans-serif",
+            fontFamily: "Baloo 2, sans-serif",
             border: "none",
             whiteSpace: "nowrap",
           }}

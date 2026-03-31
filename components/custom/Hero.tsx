@@ -89,7 +89,7 @@ export default function Hero() {
      * bg: #050505 (--black--dark), height:100vh, min-height:900px (desktop)
      * tablet ≤991px: height:auto, max-height:100vh
      */
-    <section className="relative bg-(--black--dark) h-screen max-w-360 mx-auto overflow-hidden">
+    <section className="relative bg-(--black--dark) h-[calc(100vh-3rem)] max-w-360 mx-auto overflow-hidden">
 
       {/* ── hero-meta TOP (absolute, mt-24) ── hidden on tablet */}
       <div className="absolute inset-x-0 top-0 mt-24 z-10 max-[991px]:hidden">
@@ -119,9 +119,9 @@ export default function Hero() {
             <div className="absolute inset-x-0 top-0 z-3 bg-(--black--dark) h-0" />
 
             {/* hero-video-embed: absolute inset-0, object-cover */}
-            <div className="absolute inset-0 w-full h-full">
+            <div className="absolute -top-10 md:-top-24 inset-0 w-full h-full">
               <iframe
-                src="https://www.youtube.com/embed/5bztu4N8lu4?autoplay=1&mute=1&loop=1&playlist=5bztu4N8lu4&controls=0&modestbranding=1&playsinline=1&rel=0&disablekb=1"
+                src="https://www.youtube.com/embed/InhBW7nmMqc?autoplay=1&mute=1&loop=1&playlist=InhBW7nmMqc&controls=0&modestbranding=1&playsinline=1&rel=0&disablekb=1"
                 allow="autoplay; encrypted-media"
                 className="w-full h-full"
                 style={{ border: "none", pointerEvents: "none" }}

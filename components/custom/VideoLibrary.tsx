@@ -31,198 +31,42 @@ function getYouTubeId(url: string): string | null {
 const VIDEOS: VideoItem[] = [
   {
     id: "masa",
-    src: "https://www.youtube.com/shorts/JpnIqNFcbsI?feature=share",
+    src: "https://youtube.com/shorts/InhBW7nmMqc",
     category: "food-beverage",
     demo: "neutral",
-    location: "new-york-city",
+    location: "da-nang",
   },
   {
     id: "portland-leather-goods",
-    src: "https://youtube.com/shorts/9KBUadBruTQ?si=pGvs-ptRKaTMT6MF",
+    src: "https://youtube.com/shorts/X2UTTtfBkVA",
     category: "apparel-accessories-tnesn",
     demo: "female",
-    location: "new-york-city",
+    location: "da-nang",
   },
   {
     id: "larineco",
-    src: "https://youtube.com/shorts/MY5ss_n6md8?si=pz6ExssVj56uUoTZ",
+    src: "https://youtube.com/shorts/zBUU_B91anU",
     category: "health-beauty",
     demo: "neutral",
-    location: "new-york-city",
+    location: "da-nang",
   },
   {
     id: "moonbrew",
-    src: "https://youtube.com/shorts/claaC740kkU?si=ZbtnbgqXw-04vo_9",
+    src: "https://youtube.com/shorts/C4ofIG97wB0",
     category: "nutritional-supplements",
     demo: "neutral",
     location: "new-york-city",
   },
-  {
-    id: "nobl-travel",
-    src: "https://street-talk-media.b-cdn.net/ST/NoblTravel_Video2%20(1).mp4",
-    category: "apparel-accessories-tnesn",
+ {
+    id: "masa1",
+    src: "https://youtube.com/shorts/InhBW7nmMqc",
+    category: "food-beverage",
     demo: "neutral",
-    location: "new-york-city",
+    location: "da-nang",
   },
-//   {
-//     id: "carnivore-snax",
-//     src: "https://street-talk-media.b-cdn.net/ST/CarnivoreSnax_Video11.mp4",
-//     category: "food-beverage",
-//     demo: "male",
-//     location: "new-york-city",
-//   },
-//   {
-//     id: "mika-sammy",
-//     src: "https://street-talk-media.b-cdn.net/ST/Mika%26Sammy_Video10.mp4",
-//     category: "pet",
-//     demo: "neutral",
-//     location: "new-york-city",
-//   },
-//   {
-//     id: "peaksnpaws",
-//     src: "https://street-talk-media.b-cdn.net/ST/peaksNpaws_Angle1_Video7.mp4",
-//     category: "pet",
-//     demo: "neutral",
-//     location: "new-york-city",
-//   },
-//   {
-//     id: "replit",
-//     src: "https://street-talk-media.b-cdn.net/ST/Replit_Angle1_Video2.mp4",
-//     category: "consumer-apps-services-jyznn",
-//     demo: "neutral",
-//     location: "new-york-city",
-//   },
-//   {
-//     id: "speak",
-//     src: "https://street-talk-media.b-cdn.net/ST/Speak_Video10.mp4",
-//     category: "consumer-apps-services-jyznn",
-//     demo: "neutral",
-//     location: "miami",
-//   },
 ];
 
-const CATEGORY_OPTIONS = [
-  { value: "apparel-accessories-tnesn", label: "Apparel & Accessories" },
-  { value: "cpg", label: "CPG" },
-  { value: "consumer-apps-services-jyznn", label: "Consumer Apps & Services" },
-  { value: "food-beverage", label: "Food & Beverage" },
-  { value: "health-beauty", label: "Health & Beauty" },
-  { value: "nutritional-supplements", label: "Nutritional Supplements" },
-  { value: "pet", label: "Pet" },
-];
 
-const LOCATION_OPTIONS = [
-  { value: "atlanta", label: "Atlanta" },
-  { value: "miami", label: "Miami" },
-  { value: "new-york-city", label: "New York City" },
-];
-
-const DEMO_OPTIONS = [
-  { value: "neutral", label: "Neutral" },
-  { value: "female", label: "Female" },
-  { value: "male", label: "Male" },
-];
-
-// ─── Filter Dropdown ─────────────────────────────────────────────────────────
-
-interface FilterDropdownProps {
-  label: string;
-  options: { value: string; label: string }[];
-  selected: string;
-  onSelect: (val: string) => void;
-  onClear: () => void;
-}
-
-function FilterDropdown({
-  label,
-  options,
-  selected,
-  onSelect,
-  onClear,
-}: FilterDropdownProps) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  // Close on outside click
-  useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, []);
-
-  const selectedLabel = options.find((o) => o.value === selected)?.label ?? label;
-  const hasFilter = !!selected;
-
-  return (
-    <div ref={ref} className="relative m-0">
-      {/* Toggle */}
-      <div
-        onClick={() => setOpen((v) => !v)}
-        className="flex items-center justify-start gap-2 h-10 px-3 rounded-lg cursor-pointer font-[Inter,sans-serif] text-sm font-medium leading-none transition-colors duration-300 ease-out border-[3px] hover:bg-[#333]"
-        style={{
-          backgroundColor: "var(--ink--base)",
-          color: "var(--sky--light)",
-          borderColor: hasFilter ? "var(--brand--lighter)" : "transparent",
-        }}
-      >
-        <span>{selectedLabel}</span>
-        {hasFilter ? (
-          <span
-            onClick={(e) => {
-              e.stopPropagation();
-              onClear();
-              setOpen(false);
-            }}
-            className="flex items-center justify-center text-white"
-          >
-            <i className="ph-fill ph-x-circle text-base" />
-          </span>
-        ) : (
-          <span className="flex items-center justify-center text-white">
-            <i className="ph ph-caret-down text-base" />
-          </span>
-        )}
-      </div>
-
-      {/* Dropdown list */}
-      {open && (
-        <nav className="absolute top-full left-0 pt-1 z-50">
-          <div className="bg-[#242424] rounded-lg p-2">
-            {options.map((opt) => (
-              <label
-                key={opt.value}
-                className={[
-                  "flex items-center gap-2 px-3 py-3 rounded-lg cursor-pointer",
-                  "text-[#ccc] font-[Inter,sans-serif] text-base font-medium leading-none",
-                  "whitespace-nowrap transition-colors duration-300 ease-out",
-                  "hover:bg-[#333]",
-                  selected === opt.value ? "bg-[#333]" : "",
-                ].join(" ")}
-              >
-                <input
-                  type="radio"
-                  name={label}
-                  value={opt.value}
-                  checked={selected === opt.value}
-                  onChange={() => {
-                    onSelect(opt.value);
-                    setOpen(false);
-                  }}
-                  className="hidden"
-                />
-                <span>{opt.label}</span>
-              </label>
-            ))}
-          </div>
-        </nav>
-      )}
-    </div>
-  );
-}
 
 // ─── Main Component ──────────────────────────────────────────────────────────
 
