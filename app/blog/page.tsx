@@ -144,6 +144,7 @@ function FeaturedPost() {
               width={36}
               height={36}
               className="rounded-full object-cover shrink-0"
+              style={{ height: "auto" }}
             />
             <div>
               <p className="m-0 text-sm font-semibold" style={{ fontFamily: BODY_FONT, color: "#ccc" }}>

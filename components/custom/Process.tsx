@@ -168,7 +168,7 @@ export default function Process() {
       <div className="max-w-360 mx-auto px-5 w-full">
         <div className="relative flex flex-col items-center gap-4" style={{ zIndex: 1 }}>
           {/* Signage Title */}
-          <div className="flex flex-col gap-2 md:gap-16 overflow-visible">
+          <div className="flex flex-col overflow-visible">
             <h2
               className="text-center uppercase "
               style={{

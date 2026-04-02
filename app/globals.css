@@ -3,6 +3,7 @@
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-univers: "univers-next-pro", sans-serif;
 
   /* ── Brand colors → Tailwind utilities ─────────────────────────────────────
      Cho phép dùng: bg-brand-primary, text-white-pure, border-blue-lightest...
@@ -154,7 +155,8 @@
 
   /* === TYPOGRAPHY TOKENS === */
   --font-primary:       univers-next-pro-condensed, sans-serif;  /* Heading condensed */
-  --font-secondary:     var(--font-ballo2), "Baloo 2", sans-serif;  /* Body text */
+  --font-body:          "univers-next-pro", sans-serif;           /* Body text */
+  --font-secondary:     "univers-next-pro", sans-serif;           /* Body text */
 
   /* === SPACING TOKENS === */
   --section-padding-2xs: 2rem;
@@ -171,11 +173,11 @@
 body {
   background: var(--color-bg-dark);
   color: var(--color-text-body);
-  font-family: var(--font-secondary);
+  font-family: "univers-next-pro", sans-serif;
 }
 
 p {
-  font-family: var(--font-ballo2), var(--font-secondary);
+  font-family: "univers-next-pro", sans-serif;
 }
 
 /* ── Custom Scrollbar ────────────────────────────────────────────────────────

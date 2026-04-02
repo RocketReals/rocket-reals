@@ -87,14 +87,23 @@ function LogoMarquee() {
 
 /* ─── Mobile dropdown menu ─── */
 function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
-  if (!open) return null;
   return (
-    <div className="absolute top-full left-0 right-0 my-2 z-100 bg-(--ink--dark) border border-[#333] rounded-md h-16">
-      <nav role="navigation" className="h-full">
+    <div
+      className={`
+        absolute top-full left-0 right-0 my-2 z-100
+        bg-(--ink--dark) border border-[#333] rounded-md overflow-hidden
+        transition-all duration-400 ease-in-out
+        ${open
+          ? "max-h-24 opacity-100 translate-y-0 pointer-events-auto"
+          : "max-h-0   opacity-0  -translate-y-2 pointer-events-none"
+        }
+      `}
+    >
+      <nav role="navigation" className="h-16">
         <Link
           href="/blog"
           onClick={onClose}
-          className="flex items-center h-full px-6 text-white font-bold text-base no-underline hover:bg-white hover:text-[#242424] transition-colors"
+          className="flex items-center h-full px-6 text-white font-bold text-xs no-underline hover:bg-white hover:text-[#242424] transition-colors"
         >
           Our Works
         </Link>
@@ -149,7 +158,7 @@ const Header = () => {
             {/* ② StreetBlog link — hidden at ≤991px */}
             <Link
               href="/blog"
-              className={`${NAV_BLOCK} max-[991px]:hidden w-auto! px-6 text-white text-[26px] ${ballo2.className} font-bold leading-8.5 tracking-[-0.26px] no-underline hover:bg-white hover:text-[#242424] transition-colors`}
+              className={`${NAV_BLOCK} max-[991px]:hidden w-auto! px-6 text-white text-md ${ballo2.className} font-semibold leading-8.5 tracking-[-0.26px] no-underline hover:bg-white transition-all duration-300 hover:text-[#242424]  font-['Inter',sans-serif]`}
             >
               Our Work
             </Link>
@@ -163,14 +172,16 @@ const Header = () => {
 
             {/* ④ CTA Button — flex:none, padding:0.5rem, hidden at ≤991px */}
             <div
-              className={`${NAV_BLOCK} max-[991px]:hidden rounded-[10px] p-2 h-full`}
+              className={`${NAV_BLOCK} max-[991px]:hidden rounded-[10px] p-2 py-3 h-full`}
             >
               <button
                 onClick={openBookCall}
                 data-gtm="booking-cta"
-                className={`${ballo2.className} flex items-center gap-2 text-(--black--dark) rounded-lg p-7 text-3xl font-extrabold leading-none tracking-[-0.32px] no-underline whitespace-nowrap transition-colors bg-(--brand--base) h-full cursor-pointer hover:opacity-85 border-none`}
+                className={`flex items-center justify-center gap-2 text-(--black--dark) rounded-lg py-6 px-8  no-underline  transition-colors bg-(--brand--base) h-full cursor-pointer hover:opacity-85 border-none font-['Inter',sans-serif]  `}
               >
-                Book Your Call
+                <span className="text-lg font-semibold leading-[80%] whitespace-nowrap">
+                  Book Your Call
+                  </span>
               </button>
             </div>
 
@@ -180,9 +191,29 @@ const Header = () => {
               onClick={() => setMobileOpen((p) => !p)}
               className={`${NAV_BLOCK} min-[992px]:hidden shrink-0 w-auto! px-5 cursor-pointer bg-(--ink--dark) border border-[#333] rounded-lg`}
             >
-              <i
-                className={`${mobileOpen ? "ph ph-x" : "ph ph-list"} text-2xl text-white`}
-              />
+              {/* Icon container: relative để 2 icon stack lên nhau */}
+              <span className="relative flex items-center justify-center w-6 h-6">
+                {/* ph-list: hiện khi đóng, ẩn khi mở */}
+                <i
+                  className="ph ph-list text-2xl text-white absolute inset-0 flex items-center justify-center
+                    transition-all duration-300 ease-in-out
+                    "
+                  style={{
+                    opacity:   mobileOpen ? 0 : 1,
+                    transform: mobileOpen ? "rotate(45deg) scale(0.6)" : "rotate(0deg) scale(1)",
+                  }}
+                />
+                {/* ph-x: ẩn khi đóng, hiện khi mở */}
+                <i
+                  className="ph ph-x text-2xl text-white absolute inset-0 flex items-center justify-center
+                    transition-all duration-300 ease-in-out
+                    "
+                  style={{
+                    opacity:   mobileOpen ? 1 : 0,
+                    transform: mobileOpen ? "rotate(0deg) scale(1)" : "rotate(-45deg) scale(0.6)",
+                  }}
+                />
+              </span>
             </button>
 
           </div>

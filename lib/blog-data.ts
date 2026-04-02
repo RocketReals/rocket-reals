@@ -32,7 +32,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Learn how street interview marketing is replacing AI slop. StreetTalk provides the complete guide to capturing unscripted social proof that converts.",
     image:
       "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/69b822a834bce72f1b1cbd52_Complete%20Guide%20to%20Street%20Marketing%20Blog%20Hero.png",
-    author: "RocketReels Staff Writer",
+    author: "Yaseen Chopra",
     role: "Staff Writer",
     avatar:"/logo-rocket-reels-3.png",
     featured: true,
@@ -40,9 +40,9 @@ export const BLOG_POSTS: BlogPost[] = [
     authorBio:
       "RocketReels is a NYC-based creative platform focused on one format for one type of brand: RocketReels Interview ads for consumer brands spending $50k+/month on Paid Social. With 24 trained RocketReels across six major U.S. cities, we meet your target demographic wherever they are—parks in NYC, beaches in Miami, promenades in LA—and spark real conversations about your product.",
     authorSocials: {
-      linkedin: "https://www.linkedin.com/company/rocketreels",
-      twitter: "https://x.com/heyRocketReels",
-      tiktok: "https://www.tiktok.com/@rocketreels",
+      linkedin: "hhttps://www.facebook.com/YaseenChopra",
+      twitter: "https://www.facebook.com/YaseenChopra",
+      tiktok: "https://www.facebook.com/YaseenChopra",
     },
     content: `
 <p>Consumers no longer trust polished advertising. When a video looks too perfect, the modern buyer assumes it is synthetic. They assume it is AI slop. They assume the person speaking is a paid actor reading a script.</p>
@@ -80,14 +80,14 @@ export const BLOG_POSTS: BlogPost[] = [
       "High production value is now a trust liability. Learn why Rocket Reels' \"Conversation Creative\" is the unscripted solution for 150+ brands looking to lower CPAs.",
     image:
       "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/6994916d6d4db4cd40e8e50a_The%20Human%20Algorithim%20Blog%20Hero%20Image.png",
-    author: "Jesse Eisenberg",
+    author: "Yaseen Chopra",
     role: "CEO & Co-Founder, Rocket Reels",
     date: "Feb 28, 2026",
     authorBio:
-      "Jesse Eisenberg is the CEO and Co-Founder of Rocket Reels. He spent 17 years at Tinuiti watching the mechanics of media buying evolve, and now leads the charge in building Conversation Creative as the definitive antidote to AI slop.",
+      "Yaseen Chopra is the CEO and Co-Founder of Rocket Reels. He spent 17 years at Tinuiti watching the mechanics of media buying evolve, and now leads the charge in building Conversation Creative as the definitive antidote to AI slop.",
     authorSocials: {
-      linkedin: "https://www.linkedin.com/in/jesse-eisenberg-streettalk/",
-      twitter: "https://x.com/heyStreetTalk",
+      linkedin: "https://www.facebook.com/YaseenChopra",
+      twitter: "https://www.facebook.com/YaseenChopra",
     },
     content: `
 <p>High production value used to be the gold standard of advertising. A pristine studio shoot, a perfectly lit product, a scripted spokesperson with a flawless delivery — these were the signals of a trustworthy brand.</p>
@@ -115,14 +115,14 @@ export const BLOG_POSTS: BlogPost[] = [
       "Polished ads are failing. Authentic, unscripted street interviews now outperform AI and influencer content across paid media.",
     image:
       "https://cdn.prod.website-files.com/69139d77133dc3a952c5778b/69667916fae6a042a0306a22_IMG_0607.webp",
-    author: "Jesse Eisenberg",
+    author: "Yaseen Chopra",
     role: "CEO & Co-Founder, Rocket Reels",
     date: "Jan 15, 2026",
     authorBio:
-      "Jesse Eisenberg is the CEO and Co-Founder of Rocket Reels. He spent 17 years at Tinuiti watching the mechanics of media buying evolve, and now leads the charge in building Conversation Creative as the definitive antidote to AI slop.",
+      "Yaseen Chopra is the CEO and Co-Founder of Rocket Reels. He spent 17 years at Tinuiti watching the mechanics of media buying evolve, and now leads the charge in building Conversation Creative as the definitive antidote to AI slop.",
     authorSocials: {
-      linkedin: "https://www.linkedin.com/in/jesse-eisenberg-streettalk/",
-      twitter: "https://x.com/heyStreetTalk",
+      linkedin: "https://www.facebook.com/YaseenChopra",
+      twitter: "https://www.facebook.com/YaseenChopra",
     },
     content: `
 <p>For two decades, the advertising industry chased perfection. Every frame had to be flawless. Every spokesperson had to be beautiful. Every script had to be optimized by a committee of brand managers and compliance officers.</p>

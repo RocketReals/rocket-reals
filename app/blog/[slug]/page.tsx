@@ -6,6 +6,8 @@ import Header from "@/components/custom/Header";
 import Footer from "@/components/custom/Footer";
 import { BLOG_POSTS } from "@/lib/blog-data";
 import ArticleCTAButton from "./ArticleCTAButton";
+import CTABtn from "@/components/custom/CTABtn";
+import InlineCTABtn from "./InlineCTABtn";
 
 // ─── Static params ────────────────────────────────────────────────────────────
 
@@ -99,6 +101,7 @@ function ArticleHero({ post }: { post: (typeof BLOG_POSTS)[number] }) {
                   width={44}
                   height={44}
                   className="rounded-full object-cover shrink-0"
+                  style={{ height: "auto" }}
                 />
               )}
               <div>
@@ -146,7 +149,7 @@ function ArticleBody({ content }: { content: string }) {
   return (
     <section
       className="py-14"
-      style={{ backgroundColor: "#1a1a1a" }}
+      // style={{ backgroundColor: "#1a1a1a" }}
     >
       <div className="max-w-3xl mx-auto px-5">
         <div
@@ -202,7 +205,8 @@ function InlineCTA() {
             </p>
           </div>
 
-          <ArticleCTAButton label="Book Your Call" />
+          {/* <ArticleCTAButton label="Book Your Call" /> */}
+          <InlineCTABtn />
         </div>
       </div>
     </section>
@@ -226,6 +230,7 @@ function AuthorBlock({ post }: { post: (typeof BLOG_POSTS)[number] }) {
               width={64}
               height={64}
               className="rounded-full object-cover shrink-0 scale-75"
+              style={{ height: "auto" }}
             />
           )}
           <div className="flex flex-col gap-3">
