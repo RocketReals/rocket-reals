@@ -48,8 +48,7 @@ const CREATIVE_CARDS = [
     title: "Builds Trust",
     body: (
       <>
-        Your audience <strong>vicariously experiences</strong> your product as our hosts{" "}
-        <strong>educate and entertain</strong>.
+        Your audience watches someone just like them discover your product for the first time. <strong>No performance. No script. </strong> Just an authentic reaction they can feel — and trust.
       </>
     ),
     image: {
@@ -61,8 +60,7 @@ const CREATIVE_CARDS = [
     title: "Creates Curiosity",
     body: (
       <>
-        By the time your video ends, your audience has all but tasted, smelled, or felt your product. Now
-        it&apos;s their turn IRL.
+      By the time the video ends, they&apos;ve practically <strong>tasted it, smelled it, or felt it.</strong> Now they want the real thing
       </>
     ),
     image: {
@@ -74,9 +72,7 @@ const CREATIVE_CARDS = [
     title: "Drives Conversion",
     body: (
       <>
-        Our Conversation Creative has <strong>full funnel effects.</strong> In one short video we turn
-        unaware audiences into aware audiences, drive unparalleled consideration, and finish strong with a
-        call-to-action that drives conversion.
+        Every creative is edited for performance — built to <strong>stop the scroll, hold attention, and drive the click.</strong> Two lengths, one shoot. A/B test ready.
       </>
     ),
     image: {
@@ -116,7 +112,7 @@ export default function Creative() {
                 whiteSpace: "nowrap",
               }}
             >
-              Converse
+              Streets 
             </h2>
             <h2
               className="text-center uppercase"
@@ -129,7 +125,7 @@ export default function Creative() {
                 opacity: 1,
               }}
             >
-              2convert
+              Don't Lie
             </h2>
           </div>
 
@@ -138,13 +134,15 @@ export default function Creative() {
             {/* Heading (centered, non-sticky at smaller screens) */}
             <div className="flex flex-col items-center text-center gap-8 max-w-md">
               <div className="flex flex-col items-center md:items-start gap-4 text-center md:text-left">
-                <h3 style={{ ...DISPLAY_M, color: "white", textTransform: "uppercase" }}>
+                {/* <h3 style={{ ...DISPLAY_M, color: "white", textTransform: "uppercase" }}>
                   NEW CONCEPTS, <br />NEW CUSTOMERS
-                </h3>
+                </h3> */}
                 <p style={{ ...TEXT_L, color: "#ccc" }}>
-                  <span style={{ color: "white", fontWeight: 600 }}>The algorithms favor</span>
-                  <strong> concept diversity. </strong>100 variations of your favorite static ad will not
-                  get you reach. Our videos will.
+                  <span style={{ color: "white", fontWeight: 600 }}>
+                    Every shoot produces a fresh library of angles, reactions, and hooks your competitors can't replicate. Because they weren't there.
+                    </span>
+                  {/* <strong> concept diversity. </strong>100 variations of your favorite static ad will not
+                  get you reach. Our videos will. */}
                 </p>
               </div>
               <div className="w-full flex justify-center md:justify-start">

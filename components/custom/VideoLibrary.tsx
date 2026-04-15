@@ -548,7 +548,7 @@ export default function VideoLibrary() {
                   whiteSpace: "nowrap",
                 }}
               >
-                Captured
+                We Capture 
               </h2>
               <h2
                 className="text-center uppercase"
@@ -561,14 +561,14 @@ export default function VideoLibrary() {
                   opacity: 1,
                 }}
               >
-                Content
+                Attention
               </h2>
             </div>
 
             {/* Library Header */}
             <div className="text-center flex justify-center items-start max-w-187.5">
               <h3
-                className="uppercase text-[#1a1a1a] text-3xl md:text-5xl"
+                className="uppercase text-[#1a1a1a] text-2xl md:text-4xl lg:text-5xl"
                 style={{
                   fontFamily: "univers-next-pro-condensed, sans-serif",
                   // fontSize: "3rem",
@@ -578,10 +578,17 @@ export default function VideoLibrary() {
                   margin: 0,
                 }}
               >
-                $100M+ IN REVENUE DRIVEN <br />
-                FOR CONSUMER BRANDS
+                Street interview ads have driven 
+                <br /> 
+                $100M+ in revenue <br />
+                for consumer brands globally
               </h3>
             </div>
+               {/* <p className="text-black">
+              The internet is drowning in AI faces, recycled UGC, and influencers nobody trusts anymore. Audiences aren't just ignoring ads — they're allergic. Their thumb knows before their brain does.
+              <br/> There's one thing AI can't fake and no studio can script: real human reactions, raw and unfiltered, from people who've never seen your product before.
+              <br /> We take your product to the streets, find your exact demographic, and capture what no brief can manufacture: genuine human emotion. By the time your viewer realizes they're watching an ad, they're already invested in it.
+            </p> */}
 
             {/* Library Wrap */}
             <div className="w-full flex flex-col gap-12">

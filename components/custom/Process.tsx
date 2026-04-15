@@ -62,15 +62,15 @@ const LOGOS = [
 const STEPS = [
   {
     label: "Brief",
-    description: "Your dedicated Creative Strategist develops concepts unique to your ad library.",
+    description: "We learn your product, your audience, and your goals — then build a question framework designed to pull real, relatable human reactions out of strangers on the street.",
   },
   {
     label: "Shoot",
-    description: "Our Videographers and Hosts capture raw responses that stop the scroll.",
+    description: "Your Product + Real Streets + @RocketYaz = Scroll Stopped.",
   },
   {
     label: "Scale",
-    description: "Your fresh content and diverse concepts feed the ad algorithm, driving new customer acquisition.",
+    description: "Street-level content that earns attention organically and converts it paid. The top of your funnel, sorted.",
   },
 ];
 
@@ -181,7 +181,7 @@ export default function Process() {
                 whiteSpace: "nowrap",
               }}
             >
-              How we
+              The Rocket 
             </h2>
             <h2
               className="text-center uppercase"
@@ -194,7 +194,7 @@ export default function Process() {
                 opacity: 1,
               }}
             >
-               do it
+               Reals Formula
             </h2>
           </div>
 
@@ -203,7 +203,7 @@ export default function Process() {
 
           >
             <h3 
-            className="text-[#1a1a1a]"
+            className="text-[#1a1a1a] uppercase"
             style={{ ...DISPLAY_S, 
               fontFamily: "univers-next-pro-condensed, sans-serif",
                   fontSize: "3rem",
@@ -212,11 +212,11 @@ export default function Process() {
                   letterSpacing: "calc(-0.04 * 3rem)",
                   margin: 0,
               }}>
-              WE INVENTED <br />CONVERSATION CREATIVE
+              Real strangers.  <br />Real reactions. Real ROAS.
             </h3>
-            <p style={{ ...TEXT_L, color: "#333" }}>
+            {/* <p style={{ ...TEXT_L, color: "#333" }}>
               No AI, no scripts, no paid actors. <br />Our hosts. Your products. Authentic reactions.
-            </p>
+            </p> */}
           </div>
 
           {/* Process Blocks Grid */}

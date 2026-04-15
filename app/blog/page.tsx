@@ -7,7 +7,7 @@ import { FEATURED_POST, RECENT_POSTS } from "@/lib/blog-data";
 import BlogCTAButton from "./BlogCTAButton";
 
 export const metadata: Metadata = {
-  title: "Blog | Rocket Reels",
+  title: "Blog | Rocket Reals",
   description:
     "The latest in brand marketing news. Discover how authentic, unscripted content outperforms traditional ads in paid media campaigns.",
 };
@@ -79,7 +79,7 @@ function BlogHero() {
               lineHeight: 1.4,
             }}
           >
-            The latest in brand marketing and Rocket Reels news.
+            The latest in brand marketing and Rocket Reals news.
           </p>
         </div>
       </div>

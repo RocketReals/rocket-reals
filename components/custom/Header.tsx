@@ -7,9 +7,10 @@ import { brand } from "@/lib/brand";
 import { Baloo_2 } from "next/font/google";
 import Logo from "./Logo";
 import { useLeadForm } from "./forms/LeadFormModal";
+import CTABtn from "./CTABtn";
 
 /* ─────────────────────────────────────────────
-   CSS variables from streettalk.webflow.shared.*.min.css
+   CSS variables from rocket-reals.webflow.shared.*.min.css
    --ink--dark:      #1a1a1a  (block bg)
    --ink--light:     #333     (block border)
    --ink--base:      #242424
@@ -42,6 +43,7 @@ function LogoMarquee() {
   const listRef = useRef<HTMLDivElement>(null);
   const posRef = useRef(0);
   const rafRef = useRef<number | null>(null);
+  
 
   useEffect(() => {
     const list = listRef.current;
@@ -131,6 +133,7 @@ const NAV_BLOCK = "border border-[#333] bg-[#1a1a1a] rounded-lg flex justify-cen
 const Header = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { open: openBookCall } = useLeadForm();
+  const buttonsRef = useRef<HTMLDivElement>(null);
 
   return (
     <>
@@ -174,7 +177,7 @@ const Header = () => {
             <div
               className={`${NAV_BLOCK} max-[991px]:hidden rounded-[10px] p-2 py-3 h-full`}
             >
-              <button
+              {/* <button
                 onClick={openBookCall}
                 data-gtm="booking-cta"
                 className={`flex items-center justify-center gap-2 text-(--black--dark) rounded-lg py-6 px-8  no-underline  transition-colors bg-(--brand--base) h-full cursor-pointer hover:opacity-85 border-none font-['Inter',sans-serif]  `}
@@ -182,7 +185,10 @@ const Header = () => {
                 <span className="text-lg font-semibold leading-[80%] whitespace-nowrap">
                   Book Your Call
                   </span>
-              </button>
+              </button> */}
+              <CTABtn 
+              buttonsRef={buttonsRef}
+              />
             </div>
 
             {/* ⑤ Hamburger — hidden at ≥992px */}

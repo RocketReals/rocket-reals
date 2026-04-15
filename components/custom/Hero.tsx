@@ -1,9 +1,9 @@
 "use client";
 
 /*
- * Hero Section — converted from www.streettalk.com
+ * Hero Section — converted from www.rocketreals.com
  *
- * CSS facts from streettalk.webflow.shared.*.min.css:
+ * CSS facts from rocket-reals.webflow.shared.*.min.css:
  *   .section.hero        → bg: #050505 (#black--dark), height:100vh, min-height:900px (desktop)
  *                          height:auto, max-height:100vh (tablet ≤991px)
  *   .container-base      → max-width:1440px, px-16 (desktop) / px-5 (≤991px)
@@ -97,10 +97,10 @@ export default function Hero() {
         <div className="w-full max-w-360 mx-auto px-16 max-[991px]:px-5">
           <div ref={metaTopRef} className="flex flex-row items-start justify-between">
             <p className="text-[0.75rem] leading-[1.2] tracking-[.02em] uppercase text-white m-0">
-              CONVERSATION CREATIVE
+              Real People. Real Reactions. Real Results.
             </p>
             <p className="text-[0.75rem] leading-[1.2] tracking-[.02em] uppercase text-white m-0">
-              Real People. Real reactions. Real Results.
+              No Actors. No AI. No Slop.
             </p>
           </div>
         </div>
@@ -156,8 +156,8 @@ export default function Hero() {
                     letterSpacing: "-4px",
                   }}
                 >
-                  <span>Conversations</span>{" "}
-                  <span>that</span>
+                  <span>Rocket fuel for your</span>{" "}
+                  {/* <span>that</span> */}
                 </h1>
                 {/*
                  * .hero-text-bottom
@@ -175,7 +175,7 @@ export default function Hero() {
                     letterSpacing: "-5px",
                   }}
                 >
-                  convert
+                  ROAS
                 </h1>
               </div>
 
@@ -185,7 +185,7 @@ export default function Hero() {
                   className="text-white m-0"
                   style={{ fontSize: "1.25rem", lineHeight: "1.2", letterSpacing: "calc(-0.01 * 1.25rem)" }}
                 >
-                  We cultivate and capture raw human reactions that transform into high-performing creatives
+                  The ONLY ads AI can't fake.
                 </p>
               </div>
             </div>
@@ -203,10 +203,10 @@ export default function Hero() {
         <div className="w-full max-w-360 mx-auto px-16 max-[991px]:px-5">
           <div ref={metaBottomRef} className="flex flex-row items-start justify-between">
             <p className="text-[0.75rem] leading-[1.2] tracking-[.02em] uppercase text-white m-0">
-              Real People. Real reactions. Real Results.
+              No Actors. No AI. No Slop.
             </p>
             <p className="text-[0.75rem] leading-[1.2] tracking-[.02em] uppercase text-white m-0">
-              CONVERSATION CREATIVE
+              Real People. Real Reactions. Real Results.
             </p>
           </div>
         </div>

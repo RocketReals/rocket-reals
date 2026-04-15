@@ -3,6 +3,7 @@
 import { brand } from "@/lib/brand";
 import Logo2 from "./Logo2";
 import FooterNewsletterForm from "./forms/FooterNewsletterForm";
+import Link from "next/link";
 
 // ─── Footer Link Group ────────────────────────────────────────────────────────
 
@@ -47,14 +48,14 @@ function FooterLink({
   external?: boolean;
 }) {
   return (
-    <a
+    <Link
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className="text-center md:text-left hover:underline text-base font-normal leading-[120%] tracking-[-0.16px] no-underline m-0 opacity-100 hover:opacity-70 transition-opacity duration-200"
       style={{ fontFamily: "var(--font-secondary)", color: "var(--ink--light)" }}
     >
       {label}
-    </a>
+    </Link>
   );
 }
 
@@ -134,7 +135,7 @@ export default function Footer() {
             {/* .footer-link-groups → flex, justify-content: space-between, gap 1rem, wrap */}
             <div className="flex flex-col items-center md:flex-row md:justify-between md:items-stretch gap-4 flex-wrap">
               {/* Column 1 — Company + Address */}
-              <FooterLinkGroup heading="© 2026 Rocket Reels LLC">
+              <FooterLinkGroup heading="© 2026 Rocket Reals LLC">
                <span></span>
               </FooterLinkGroup>
 
@@ -146,10 +147,33 @@ export default function Footer() {
 
               {/* Column 3 — Social */}
               <FooterLinkGroup heading="Find Us">
-                <FooterLink href="https://x.com/heyStreetTalk"                       label="X"         external />
-                <FooterLink href="https://www.linkedin.com/company/streettalkads/"    label="LinkedIn"  external />
-                <FooterLink href="https://www.tiktok.com/@heystreettalk"              label="TikTok"    external />
-                <FooterLink href="https://www.instagram.com/heystreettalk/"           label="Instagram" external />
+                <p className="text-black font-semibold">Ride the Rocket. 🚀</p>
+                <FooterLink
+                  label="Book Your Call"
+                  href={"https://calendly.com/rocket-streetmedia/30min"}
+                  external
+                />
+                
+                <FooterLink 
+                  href="https://x.com/@rocketreals" 
+                  label="X" 
+                  external 
+                />
+                <FooterLink 
+                  href="https://www.youtube.com/@RocketReals" 
+                  label="YouTube" 
+                  external 
+                />
+                <FooterLink 
+                  href="https://www.tiktok.com/@rocketreals" 
+                  label="TikTok" 
+                  external 
+                />
+                <FooterLink 
+                  href="https://www.instagram.com/rocketreals" 
+                  label="Instagram" 
+                  external 
+                />
               </FooterLinkGroup>
               
 

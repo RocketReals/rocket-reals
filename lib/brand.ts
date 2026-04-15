@@ -11,9 +11,9 @@
  */
 
 export const brand = {
-  name:        process.env.NEXT_PUBLIC_BRAND_NAME        ?? "Street Talk",
-  nameCompact: process.env.NEXT_PUBLIC_BRAND_NAME_COMPACT ?? "StreetTalk",
-  legal:       process.env.NEXT_PUBLIC_BRAND_LEGAL        ?? "Street Talk LLC",
+  name:        process.env.NEXT_PUBLIC_BRAND_NAME        ?? "Rocket Reals",
+  nameCompact: process.env.NEXT_PUBLIC_BRAND_NAME_COMPACT ?? "RocketReals",
+  legal:       process.env.NEXT_PUBLIC_BRAND_LEGAL        ?? "Rocket Reals LLC",
   tagline:     process.env.NEXT_PUBLIC_BRAND_TAGLINE      ?? "Conversation ads that convert.",
   year:        process.env.NEXT_PUBLIC_BRAND_YEAR         ?? "2026",
 } as const;

@@ -22,11 +22,11 @@ const DISPLAY_2XS: React.CSSProperties = {
 
 const FAQS = [
   {
-    q: "What makes StreetTalk different from other creative agencies?",
+    q: "What makes Rocket Reals different from other creative agencies?",
     a: "We have found most creative agencies focus on driving either top of funnel awareness or bottom funnel conversion. Our Conversation Creative has full funnel effects. Audiences discover products through our creative, but most of our heavy lifting is done where other agencies tend to stay away: the messy middle of the funnel. Through education & entertainment, we drive extreme consideration, validated through your engagement metrics. Appearing native to the platform you are advertising on, our creative stops the scroll, grabs and keeps attention, drives consideration, and ultimately conversion of new customers!",
   },
   {
-    q: "How much does it cost to work with StreetTalk?",
+    q: "How much does it cost to work with Rocket Reals?",
     a: "We offer several different options for brands to engage with us, from trial packages, to low volume subscriptions to high volume subscriptions. We also offer ways to customize your creative package. Book a call and we can recommend the right offer for you.",
   },
   {
@@ -38,7 +38,7 @@ const FAQS = [
     a: "Our creative is primarily designed to be used for Paid Advertising on vertical video formats, such as TikTok, Facebook & Instagram Stories & Reels, YouTube Shorts, and Snap. The editing would be different for organic posts, and is certainly something we are familiar with, so brands simply need to ask and we are happy to customize a quote to include organic assets!",
   },
   {
-    q: "What types of brands usually work with StreetTalk?",
+    q: "What types of brands usually work with Rocket Reals?",
     a: "We primarily partner with consumer brands. This includes lifestyle, beauty, wellness, CPG, food, beverage, tech, apparel, and consumer services. Our format works well for brands competing in noisy markets where trust and social proof matter, but also for brands that are solving new problems. If your audience responds to candid reactions and conversational storytelling, you're a great fit.",
   },
   {
@@ -50,7 +50,7 @@ const FAQS = [
     a: "We start by getting to know your audience, your goals, and the story you want to tell. From there, we shape a conversational approach that feels authentic to your brand. We design prompts to ignite conversations and develop hooks that will grab attention of the viewer, with angles that support your strategy. On filming days, our team captures real reactions and genuine energy from people who match your target audience. After that, we edit with intention and refine each cut so it's optimized for the platforms you care about.",
   },
   {
-    q: "What exactly does StreetTalk do?",
+    q: "What exactly does Rocket Reals do?",
     a: "Brands hire us to interview random people from their target demographic about their product or service. We assign a dedicated Creative Strategist who partners with you through the entire process from briefing to final delivery of edited assets, designed to educate, entertain, and convert your audience into new, loyal customers.",
   },
 ];

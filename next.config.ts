@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
-      // Webflow CDN — brand logos, StreetTalk logo, hero images
+      // Webflow CDN — brand logos, Rocket Reals logo, hero images
       {
         protocol: "https",
         hostname: "cdn.prod.website-files.com",

@@ -61,46 +61,52 @@ function QuoteIcon() {
 
 const CASES = [
   {
-    slug: "4ps-streettalk",
+    slug: "4ps-rocket-reels",
     brand: "4Ps",
     logoOff: "/brand-logos/4Ps_large_off.png",
     logoOn:  "/brand-logos/4Ps_large_On.png",
     quote:
-      "I've found the RocketReels videos best utilized to get people to stop the scroll, engage, and actually watch our videos. Other ad set follow up with a strong offer and CTA. While they have full funnel effects, no other creative we've tested has as high of an impact on the middle of the funnel.",
+      "I've found the RocketReals videos best utilized to get people to stop the scroll, engage, and actually watch our videos. Other ad set follow up with a strong offer and CTA. While they have full funnel effects, no other creative we've tested has as high of an impact on the middle of the funnel.",
     metrics: [
       { value: "2X", label: "6-second view rate of any other video." },
       { value: "+50%", label: "higher hook rate than other brand videos." },
     ],
   },
   {
-    slug: "eros-streettalk",
+    slug: "eros-rocket-reels",
     brand: "Eros",
     logoOff: "/brand-logos/eros_large_off.png",
     logoOn:  "/brand-logos/eros_large_on.png",
     quote:
-      "Prior to RocketReels, we had not found a winning creative for what was a brand new business. RocketReels' creative helped us go from 0 to 1, effectively establishing product market fit.",
-    metrics: [{ value: "20x", label: "spend increase." }],
+      "Prior to RocketReals, we had not found a winning creative for what was a brand new business. RocketReals' creative helped us go from 0 to 1, effectively establishing product market fit.",
+    metrics: [
+      { value: "2X", label: "6-second view rate of any other video." },
+      { value: "+50%", label: "higher hook rate than other brand videos." },
+    ],
   },
   {
-    slug: "grab-streettalk",
+    slug: "grab-rocket-reels",
     brand: "Grab",
     logoOff: "/brand-logos/Grab_large_off.png",
     logoOn:  "/brand-logos/Grab_large_on.png",
     quote:
-      "We are yet to find any better form of creative to truly convey our differentiators to our target audience. RocketReels has been the best creative agency I've personally ever worked with.",
+      "We are yet to find any better form of creative to truly convey our differentiators to our target audience. RocketReals has been the best creative agency I've personally ever worked with.",
     metrics: [
-      { value: "2.0x+", label: "ROAS" },
-      { value: "+$200k", label: "spend increase" },
+      { value: "2X", label: "6-second view rate of any other video." },
+      { value: "+50%", label: "higher hook rate than other brand videos." },
     ],
   },
   {
-    slug: "nwtg-streettalk",
+    slug: "nwtg-rocket-reels",
     brand: "NWTG",
     logoOff: "/brand-logos/nwtg_large_off.png",
     logoOn:  "/brand-logos/nwtg_large_on.png",
     quote:
-      "I've found the RocketReels videos best utilized to get people to stop the scroll, engage, and actually watch our videos. Other ad set follow up with a strong offer and CTA. While they have full funnel effects, no other creative we've tested has as high of an impact on the middle of the funnel.",
-    metrics: [{ value: "2.63x+", label: "ROAS" }],
+      "I've found the RocketReals videos best utilized to get people to stop the scroll, engage, and actually watch our videos. Other ad set follow up with a strong offer and CTA. While they have full funnel effects, no other creative we've tested has as high of an impact on the middle of the funnel.",
+    metrics: [
+      { value: "2X", label: "6-second view rate of any other video." },
+      { value: "+50%", label: "higher hook rate than other brand videos." },
+    ],
   },
 ];
 
@@ -198,10 +204,10 @@ export default function Cases() {
 
               {/* Active Case Content */}
               <div className="p-8 flex flex-col gap-8">
-                <div className="bg-(--ink--light) w-20 h-20 p-5 rounded-full ">
+                {/* <div className="bg-(--ink--light) w-20 h-20 p-5 rounded-full ">
                   <QuoteIcon />
-                </div>
-                <p
+                </div> */}
+                {/* <p
                   style={{
                     ...TEXT_L,
                     color: "white",
@@ -210,7 +216,7 @@ export default function Cases() {
                   }}
                 >
                   {active.quote}
-                </p>
+                </p> */}
 
                 {/* Metrics */}
                 <div className="flex flex-wrap gap-8">

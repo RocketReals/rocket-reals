@@ -7,7 +7,7 @@ Form data từ **Book Your Call** và **Newsletter** sẽ được lưu tự đ�
 ## Bước 1 — Tạo Google Sheet
 
 1. Mở [Google Sheets](https://sheets.google.com) → tạo Spreadsheet mới
-2. Đặt tên: `Rocket Reels - Leads`
+2. Đặt tên: `Rocket Reals - Leads`
 3. Tạo **2 tab** (sheet) với tên chính xác:
 
 ### Tab `BookCall` — headers hàng đầu tiên:
