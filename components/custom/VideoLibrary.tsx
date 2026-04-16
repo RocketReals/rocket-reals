@@ -6,6 +6,8 @@ import Logo from "./Logo";
 import CTABtn from "./CTABtn";
 import { VideoItem } from "@/types";
 import { VideoCarousel } from "./carousels/VideoCarousel";
+import { WhyCarousel } from "./carousels/WhyCarousel";
+import Image from "next/image";
 
 // ─── YouTube helper ───────────────────────────────────────────────────────────
 
@@ -67,6 +69,14 @@ const VIDEOS: VideoItem[] = [
 ];
 
 
+
+// ─── Why Copy ────────────────────────────────────────────────────────────────
+
+const WHY_ITEMS = [
+  "The internet is drowning in AI faces, recycled UGC, and influencers nobody trusts anymore. Audiences aren't just ignoring ads — they're allergic. Their thumb knows before their brain does.",
+  "There's one thing AI can't fake and no studio can script: real human reactions, raw and unfiltered, from people who've never seen your product before.",
+  "We take your product to the streets, find your exact demographic, and capture what no brief can manufacture: genuine human emotion. By the time your viewer realizes they're watching an ad, they're already invested in it.",
+];
 
 // ─── Main Component ──────────────────────────────────────────────────────────
 
@@ -589,6 +599,7 @@ export default function VideoLibrary() {
               <br/> There's one thing AI can't fake and no studio can script: real human reactions, raw and unfiltered, from people who've never seen your product before.
               <br /> We take your product to the streets, find your exact demographic, and capture what no brief can manufacture: genuine human emotion. By the time your viewer realizes they're watching an ad, they're already invested in it.
             </p> */}
+            <WhyCarousel items={WHY_ITEMS} />
 
             {/* Library Wrap */}
             <div className="w-full flex flex-col gap-12">
@@ -596,9 +607,9 @@ export default function VideoLibrary() {
               <div
                 className="rounded-lg border border-(--ink-light) bg-(--black--light) p-1"
               >
-                <div className="flex flex-col md:flex-row items-center justify-between gap-2 w-full px-2">
+                <div className="flex flex-row items-center justify-between gap-2 w-full py-1 px-2 md:py-4 md:px-3">
                 <Logo />
-                <div className="hidden md:block">
+                <div className="">
                 <CTABtn buttonsRef={buttonsRef} />
                 </div>
                 </div>

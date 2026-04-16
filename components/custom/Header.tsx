@@ -28,10 +28,10 @@ const ballo2 = Baloo_2(
 );
 
 const BRAND_LOGOS = [
-  { src: "/brand-logos/4Ps_large_On.png",   alt: "4Ps" },
-  { src: "/brand-logos/eros_large_on.png",   alt: "Eros" },
-  { src: "/brand-logos/Grab_large_on.png",   alt: "Grab" },
-  { src: "/brand-logos/nwtg_large_on.png",   alt: "NWTG" },
+  { src: "/brand-logos/4Ps_large_On.png", alt: "4Ps" },
+  { src: "/brand-logos/eros_large_on.png", alt: "Eros" },
+  { src: "/brand-logos/Grab_large_on.png", alt: "Grab" },
+  { src: "/brand-logos/nwtg_large_on.png", alt: "NWTG" },
 ];
 
 /* ─── Logo Marquee ─────────────────────────────
@@ -43,7 +43,7 @@ function LogoMarquee() {
   const listRef = useRef<HTMLDivElement>(null);
   const posRef = useRef(0);
   const rafRef = useRef<number | null>(null);
-  
+
 
   useEffect(() => {
     const list = listRef.current;
@@ -153,10 +153,9 @@ const Header = () => {
           <div className="flex items-center gap-1 h-full ">
 
             {/* ① Logo block — flex:none, max-width:222px, padding:1rem */}
-           <div className="border border-[#333] rounded-lg">
-           <Logo />
-
-           </div>
+            <div className="border border-[#333] rounded-lg h-full">
+              <Logo />
+            </div>
 
             {/* ② StreetBlog link — hidden at ≤991px */}
             <Link
@@ -186,8 +185,8 @@ const Header = () => {
                   Book Your Call
                   </span>
               </button> */}
-              <CTABtn 
-              buttonsRef={buttonsRef}
+              <CTABtn
+                buttonsRef={buttonsRef}
               />
             </div>
 
@@ -205,7 +204,7 @@ const Header = () => {
                     transition-all duration-300 ease-in-out
                     "
                   style={{
-                    opacity:   mobileOpen ? 0 : 1,
+                    opacity: mobileOpen ? 0 : 1,
                     transform: mobileOpen ? "rotate(45deg) scale(0.6)" : "rotate(0deg) scale(1)",
                   }}
                 />
@@ -215,7 +214,7 @@ const Header = () => {
                     transition-all duration-300 ease-in-out
                     "
                   style={{
-                    opacity:   mobileOpen ? 1 : 0,
+                    opacity: mobileOpen ? 1 : 0,
                     transform: mobileOpen ? "rotate(0deg) scale(1)" : "rotate(-45deg) scale(0.6)",
                   }}
                 />
