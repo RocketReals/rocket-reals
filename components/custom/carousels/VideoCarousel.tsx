@@ -75,7 +75,7 @@ export const VideoCarousel = ({
       {/* Scrollable track */}
       <div
         ref={trackRef}
-        className="flex gap-3 overflow-x-auto pb-2 select-none [&::-webkit-scrollbar]:hidden"
+        className="flex items-center justify-start md:justify-center gap-3 overflow-x-auto pb-2 select-none [&::-webkit-scrollbar]:hidden "
         style={{
           cursor: "grab",
           scrollbarWidth: "none",

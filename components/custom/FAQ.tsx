@@ -23,35 +23,35 @@ const DISPLAY_2XS: React.CSSProperties = {
 const FAQS = [
   {
     q: "What makes Rocket Reals different from other creative agencies?",
-    a: "We have found most creative agencies focus on driving either top of funnel awareness or bottom funnel conversion. Our Conversation Creative has full funnel effects. Audiences discover products through our creative, but most of our heavy lifting is done where other agencies tend to stay away: the messy middle of the funnel. Through education & entertainment, we drive extreme consideration, validated through your engagement metrics. Appearing native to the platform you are advertising on, our creative stops the scroll, grabs and keeps attention, drives consideration, and ultimately conversion of new customers!",
+    a: "Most agencies give you polished content that looks like an ad. We give you something that looks like real life — because it is. Real strangers, real reactions, no scripts. That's what stops the scroll in 2026.",
   },
   {
-    q: "How much does it cost to work with Rocket Reals?",
-    a: "We offer several different options for brands to engage with us, from trial packages, to low volume subscriptions to high volume subscriptions. We also offer ways to customize your creative package. Book a call and we can recommend the right offer for you.",
+    q: "How much does it cost?",
+    a: "We are currently in our founding client phase with limited spots available at a special rate. Book a call and we will find the right package for where you are.",
   },
   {
-    q: "Do you accept one-off projects or is this a long-term partnership model?",
+    q: "Do you accept one-off projects or is this ongoing?",
     a: "We proudly offer trial packages for new brands. Approximately 2 out of 3 brands subscribe after gauging the performance of their first package of creatives as brands tend to always need new, fresh content and our costs per asset decrease significantly with our subscription model.",
   },
   {
     q: "Can your videos be used for paid advertising or just organic posts?",
-    a: "Our creative is primarily designed to be used for Paid Advertising on vertical video formats, such as TikTok, Facebook & Instagram Stories & Reels, YouTube Shorts, and Snap. The editing would be different for organic posts, and is certainly something we are familiar with, so brands simply need to ask and we are happy to customize a quote to include organic assets!",
+    a: "We offer one-time packages for brands who want to test the format. Most clients come back — when the content performs, the decision is easy.",
   },
   {
-    q: "What types of brands usually work with Rocket Reals?",
-    a: "We primarily partner with consumer brands. This includes lifestyle, beauty, wellness, CPG, food, beverage, tech, apparel, and consumer services. Our format works well for brands competing in noisy markets where trust and social proof matter, but also for brands that are solving new problems. If your audience responds to candid reactions and conversational storytelling, you're a great fit.",
+    q: "Can the videos be used for paid ads?",
+    a: "That is exactly what they are built for. Every deliverable is edited for Meta, TikTok, Instagram Reels, and YouTube Shorts. Organic versions available on request.",
   },
   {
-    q: "Are the conversations in your videos actually real?",
-    a: "Yes! We film real people giving real opinions. We guide the conversation with prompts so the final content stays aligned with your brand story, but nothing is delivered line-by-line. People speak in their own voice, which keeps the footage authentic, unpredictable, and fun. Clients choose us because our content is real, not rehearsed.",
+    q: "Are the reactions real?",
+    a: "Yes. Always. We guide the conversation with strategic prompts, but nothing is scripted or rehearsed. People speak in their own words. That is the whole point.",
   },
   {
-    q: "What does your production process look like?",
-    a: "We start by getting to know your audience, your goals, and the story you want to tell. From there, we shape a conversational approach that feels authentic to your brand. We design prompts to ignite conversations and develop hooks that will grab attention of the viewer, with angles that support your strategy. On filming days, our team captures real reactions and genuine energy from people who match your target audience. After that, we edit with intention and refine each cut so it's optimized for the platforms you care about.",
+    q: "What does your process look like?",
+    a: "Week one we brief and strategize. Week two we shoot. Week three we edit, revise, and deliver. By week four you are uploading to your ad account and watching the numbers move.",
   },
   {
-    q: "What exactly does Rocket Reals do?",
-    a: "Brands hire us to interview random people from their target demographic about their product or service. We assign a dedicated Creative Strategist who partners with you through the entire process from briefing to final delivery of edited assets, designed to educate, entertain, and convert your audience into new, loyal customers.",
+    q: "Where do you shoot?",
+    a: "Currently based in Southeast Asia with shoots across Vietnam and Thailand. Expanding to new markets as we grow — talk to us about your target audience and we will make it work.",
   },
 ];
 

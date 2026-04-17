@@ -33,39 +33,60 @@ function getYouTubeId(url: string): string | null {
 const VIDEOS: VideoItem[] = [
   {
     id: "masa",
-    src: "https://youtube.com/shorts/InhBW7nmMqc",
+    src: "https://youtube.com/shorts/aC6eDUugsyo",
     category: "food-beverage",
     demo: "neutral",
     location: "da-nang",
   },
   {
     id: "portland-leather-goods",
-    src: "https://youtube.com/shorts/X2UTTtfBkVA",
+    src: "https://youtube.com/shorts/hapw5N7X-e4",
     category: "apparel-accessories-tnesn",
     demo: "female",
     location: "da-nang",
   },
   {
     id: "larineco",
-    src: "https://youtube.com/shorts/zBUU_B91anU",
+    src: "https://youtube.com/shorts/opbJFNuE70s",
     category: "health-beauty",
     demo: "neutral",
     location: "da-nang",
   },
-  {
-    id: "moonbrew",
-    src: "https://youtube.com/shorts/C4ofIG97wB0",
-    category: "nutritional-supplements",
-    demo: "neutral",
-    location: "new-york-city",
-  },
- {
-    id: "masa1",
-    src: "https://youtube.com/shorts/InhBW7nmMqc",
-    category: "food-beverage",
-    demo: "neutral",
-    location: "da-nang",
-  },
+  // {
+  //   id: "masa",
+  //   src: "https://youtube.com/shorts/aC6eDUugsyo",
+  //   category: "food-beverage",
+  //   demo: "neutral",
+  //   location: "da-nang",
+  // },
+  // {
+  //   id: "portland-leather-goods",
+  //   src: "https://youtube.com/shorts/hapw5N7X-e4",
+  //   category: "apparel-accessories-tnesn",
+  //   demo: "female",
+  //   location: "da-nang",
+  // },
+  // {
+  //   id: "larineco",
+  //   src: "https://youtube.com/shorts/opbJFNuE70s",
+  //   category: "health-beauty",
+  //   demo: "neutral",
+  //   location: "da-nang",
+  // },
+//   {
+//     id: "moonbrew",
+//     src: "https://youtube.com/shorts/C4ofIG97wB0",
+//     category: "nutritional-supplements",
+//     demo: "neutral",
+//     location: "new-york-city",
+//   },
+//  {
+//     id: "masa1",
+//     src: "https://youtube.com/shorts/InhBW7nmMqc",
+//     category: "food-beverage",
+//     demo: "neutral",
+//     location: "da-nang",
+//   },
 ];
 
 
