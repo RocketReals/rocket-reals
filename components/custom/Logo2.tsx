@@ -10,7 +10,7 @@ const Logo2 = () => {
       className={`flex justify-center items-center h-full shrink-0`}
     >
       <Image
-        src="/logo-rocket-reels-2.png"
+        src="/RR_logo_onColor.png"
         alt={"logo"}
         width={200}
         height={30}

@@ -49,8 +49,8 @@ export function WhyCarousel({ items }: WhyCarouselProps) {
                 transition-all duration-200
                 cursor-pointer
                 ${isActive
-                  ? "ring ring-neutral-900 bg-neutral-100/60"
-                  : "ring ring-neutral-300"
+                  ? " ring-neutral-700 ring-2 shadow-2xl"
+                  : "shadow-md ring-neutral-200 ring"
                 }
               `}
             >
