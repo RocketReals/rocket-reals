@@ -97,7 +97,7 @@ export default function Creative() {
       }}
     >
       <div className="max-w-360 mx-auto px-5 w-full">
-        <div className="flex flex-col items-center gap-14">
+        <div className="flex flex-col items-center gap-4 md:gap-10 lg:gap-16">
           {/* Signage Title */}
           <div className="flex flex-col  items-center overflow-visible w-full">
             <h2
@@ -130,36 +130,31 @@ export default function Creative() {
           </div>
 
           {/* Creative Inner — 2-col: sticky heading + cards grid */}
-          <div className="flex md:flex-row flex-col gap-12 w-full items-start justify-between">
-            {/* Heading (centered, non-sticky at smaller screens) */}
-            <div className="flex flex-col items-center text-center gap-8 max-w-md">
-              <div className="flex flex-col items-center md:items-start gap-4 text-center md:text-left">
+          <div className="flex md:flex-row flex-col gap-12 w-full items-start">
+            {/* Heading sticky */}
+            <div className="md:sticky top-[40%] self-start flex flex-col items-center md:items-start text-center md:text-left gap-8 w-full md:w-1/2">
+                <div className="flex flex-col items-center md:items-start gap-4 text-center md:text-left">
                 {/* <h3 style={{ ...DISPLAY_M, color: "white", textTransform: "uppercase" }}>
                   NEW CONCEPTS, <br />NEW CUSTOMERS
                 </h3> */}
-                <p style={{ ...TEXT_L, color: "#ccc" }}>
+                <p 
+                className="max-w-lg tracking-widest"
+                style={{ ...TEXT_L, color: "#ccc" }}>
                   <span style={{ color: "white", fontWeight: 600 }}>
                     Every shoot produces a fresh library of angles, reactions, and hooks your competitors can't replicate. Because they weren't there.
                     </span>
                   {/* <strong> concept diversity. </strong>100 variations of your favorite static ad will not
                   get you reach. Our videos will. */}
                 </p>
-              </div>
               <div className="w-full flex justify-center md:justify-start">
                 <CTABtn
                 buttonsRef={buttonsRef}
               />
               </div>
+              </div>
             </div>
-
             {/* Cards */}
-            <div
-              className="flex flex-col gap-5 flex-none w-full md:w-4/12"
-              // style={{
-              //   gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-              //   gap: "1.5rem",
-              // }}
-            >
+            <div className="flex flex-col gap-5 w-full md:w-1/2">
               {CREATIVE_CARDS.map((card) => (
                 <div
                   key={card.title}

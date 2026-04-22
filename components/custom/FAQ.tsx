@@ -39,7 +39,7 @@ const FAQS = [
   },
   {
     q: "Can the videos be used for paid ads?",
-    a: "That is exactly what they are built for. Every deliverable is edited for Meta, TikTok, Instagram Reels, and YouTube Shorts. Organic versions available on request.",
+    a: "That is exactly what they are built for. Every deliverable is edited for Meta, TikTok, Instagram Reals, and YouTube Shorts. Organic versions available on request.",
   },
   {
     q: "Are the reactions real?",

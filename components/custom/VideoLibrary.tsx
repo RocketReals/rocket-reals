@@ -566,12 +566,12 @@ export default function VideoLibrary() {
         <div className="max-w-360 mx-auto px-5 w-full">
           <div className="flex flex-col items-center gap-12">
             {/* Signage Title */}
-            <div className="flex flex-col items-center overflow-visible">
+            <div className="flex flex-col items-center overflow-visible cursor-pointer">
               <h2
-                className="text-center uppercase"
+                className="text-center uppercase "
                 style={{
                   fontFamily: "superscore-xwide-open-vf, sans-serif",
-                  fontSize: "clamp(2rem, 7.22vw, 104px)",
+                  fontSize: "clamp(1rem, 7.22vw, 104px)",
                   fontWeight: 600,
                   lineHeight: "100%",
                   color: "var(--brand--base)",
@@ -585,7 +585,7 @@ export default function VideoLibrary() {
                 className="text-center uppercase"
                 style={{
                   fontFamily: "superscore-xwide-open-vf, sans-serif",
-                  fontSize: "clamp(2rem, 7.22vw, 104px)",
+                  fontSize: "clamp(1rem, 7.22vw, 104px)",
                   fontWeight: 600,
                   lineHeight: "100%",
                   color: "var(--brand--base)",
